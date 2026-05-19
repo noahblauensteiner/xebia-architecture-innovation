@@ -57,7 +57,7 @@ export function ChallengeScreen({ onExit }: Props) {
       <div className="flex flex-1 overflow-hidden">
         <ModulePalette onAdd={(type) => canvas.addModule(type)} />
 
-        <div className="flex-1 overflow-hidden">
+        <div className="flex-1 overflow-hidden relative">
           <CanvasPane
             canvas={canvas}
             isActive={true}
@@ -66,6 +66,20 @@ export function ChallengeScreen({ onExit }: Props) {
             isSplit={false}
             showSplit={false}
           />
+
+          {/* Floating how-it-works info box */}
+          <div className="absolute top-3 right-3 w-56 flex flex-col gap-1.5 rounded-xl border border-gray-700 bg-gray-950/90 backdrop-blur-sm p-3 shadow-lg pointer-events-none">
+            <span className="text-[10px] uppercase tracking-widest text-gray-500">How it works</span>
+            <p className="text-xs text-gray-400 leading-relaxed">
+              Each box is a <span className="text-gray-200 font-medium">Gradle module</span> (Kotlin package).
+            </p>
+            <p className="text-xs text-gray-400 leading-relaxed">
+              <span className="text-gray-200 font-medium">Click a dot on the edge</span> of a box and drag to another box to draw a dependency.
+            </p>
+            <p className="text-xs text-gray-400 leading-relaxed">
+              Fulfill all goals on the right to complete the level.
+            </p>
+          </div>
         </div>
 
         <ChallengeSidebar
