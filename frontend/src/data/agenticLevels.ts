@@ -43,7 +43,7 @@ export const AGENTIC_LEVELS: AgenticLevel[] = [
   {
     id: 2,
     title: 'Hot — memory & cache',
-    description: 'Users often ask similar questions. Running the full pipeline every time is wasteful. Add the two components that allow the system to recognise and reuse previous answers.',
+    description: 'Users often ask similar questions. Running the full pipeline every time is wasteful. Add the two components that allow the system to recognise and reuse previous answers. The decision gate fetches past query embeddings from memory and checks for a semantic match — if one is found, the cached answer is returned directly.',
     slots: [
       { id: 'slot-2a', hint: 'decision gate', correctNodeId: 'answered-before' },
       { id: 'slot-2b', hint: 'memory store', correctNodeId: 'memory' },
@@ -60,19 +60,17 @@ export const AGENTIC_LEVELS: AgenticLevel[] = [
   {
     id: 3,
     title: 'Blazing — query decomposition & tool use',
-    description: 'A prompt often contains multiple questions at once. The system must break it apart and retrieve information for each part using the right tools. Add the two missing components.',
+    description: 'A prompt often contains multiple questions at once. The query routing layer and search tools are already wired in — place the missing component that splits the prompt into focused sub-queries first.',
     slots: [
       { id: 'slot-3c', hint: 'query decomposition', correctNodeId: 'decompose' },
-      { id: 'slot-3d', hint: 'retrieval tooling', correctNodeId: 'search-tools' },
     ],
     palette: [
-      { id: 're-rank-2', label: 're-rank results', category: 'adapter', wrongMessage: 'Re-ranking sorts retrieved results by relevance — it runs after retrieval, not before the search tools have even been called.' },
+      { id: 're-rank-2', label: 're-rank results', category: 'adapter', wrongMessage: 'Re-ranking reorders already-retrieved results by relevance — it runs after retrieval, not before the query has been decomposed.' },
       { id: 'decompose', label: 'decompose into sub-queries', category: 'tool' },
       { id: 'chunk-docs', label: 'chunk documents', category: 'memory', wrongMessage: 'Chunking splits documents into pieces for the index — it\'s a preprocessing step that runs at index time, not during a live query.' },
-      { id: 'search-tools', label: 'search tools', category: 'tool' },
     ],
-    successMessage: 'Correct. Query decomposition breaks a complex prompt into focused sub-queries. Search tools then execute each one — web search, vector DB, metadata filters — returning targeted results for each part.',
-    wrongMessage: 'Not quite. You need decomposition (to split the query) and tool use (to retrieve for each part). Chunking and re-ranking happen at index time, not query time.',
+    successMessage: 'Correct. Query decomposition breaks a complex prompt into focused sub-queries. For each one, the query routing layer dispatches to the right search tools — web search, vector DB, metadata filters — and returns targeted results.',
+    wrongMessage: 'Not quite. The missing piece splits the incoming prompt into focused sub-queries before they reach the query routing layer.',
   },
   {
     id: 4,

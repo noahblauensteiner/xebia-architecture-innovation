@@ -7,10 +7,15 @@ import {
   Position,
   MarkerType,
   ConnectionMode,
+  BaseEdge,
+  EdgeLabelRenderer,
+  getSmoothStepPath,
   type Node,
   type Edge,
   type NodeTypes,
   type NodeProps,
+  type EdgeProps,
+  type EdgeTypes,
   type ReactFlowInstance,
 } from '@xyflow/react'
 import type { AgenticNode, NodeCategory } from '../data/agenticLevels'
@@ -138,6 +143,79 @@ const nodeTypes: NodeTypes = {
   slotNode: SlotNodeComp,
 }
 
+// ─── Custom edges ─────────────────────────────────────────────────────────────
+
+// Smoothstep path with the label pinned near the source handle instead of the midpoint
+function SourceLabelEdge({ sourceX, sourceY, targetX, targetY, sourcePosition, targetPosition, markerEnd, style, label }: EdgeProps) {
+  const [path] = getSmoothStepPath({ sourceX, sourceY, sourcePosition, targetX, targetY, targetPosition })
+  let labelX = sourceX
+  let labelY = sourceY
+  if (sourcePosition === Position.Right)       { labelX = sourceX + 8;  labelY = sourceY - 14 }
+  else if (sourcePosition === Position.Left)   { labelX = sourceX - 8;  labelY = sourceY - 14 }
+  else if (sourcePosition === Position.Bottom) { labelX = sourceX + 10; labelY = sourceY + 10 }
+  else if (sourcePosition === Position.Top)    { labelX = sourceX + 10; labelY = sourceY - 10 }
+  return (
+    <>
+      <BaseEdge path={path} markerEnd={markerEnd} style={style} />
+      {label && (
+        <EdgeLabelRenderer>
+          <div
+            style={{
+              position: 'absolute',
+              transform: `translate(-50%, -50%) translate(${labelX}px,${labelY}px)`,
+              fontSize: 10,
+              color: '#777',
+              background: '#111827',
+              padding: '2px 4px',
+              borderRadius: 3,
+              pointerEvents: 'none',
+            }}
+            className="nodrag nopan"
+          >
+            {String(label)}
+          </div>
+        </EdgeLabelRenderer>
+      )}
+    </>
+  )
+}
+
+// Explicit orthogonal path: down → left past search-tools → up → right into target
+function RetryEdge({ sourceX, sourceY, targetX, targetY, markerEnd }: EdgeProps) {
+  const bottomY = sourceY + 60
+  const leftX   = -110
+  const d = `M ${sourceX},${sourceY} L ${sourceX},${bottomY} L ${leftX},${bottomY} L ${leftX},${targetY} L ${targetX},${targetY}`
+  const labelX = sourceX + 15
+  const labelY = sourceY + 15
+  return (
+    <>
+      <BaseEdge path={d} markerEnd={markerEnd} style={{ stroke: '#555', strokeWidth: 1.5 }} />
+      <EdgeLabelRenderer>
+        <div
+          style={{
+            position: 'absolute',
+            transform: `translate(-50%, -50%) translate(${labelX}px,${labelY}px)`,
+            fontSize: 10,
+            color: '#666',
+            background: '#111827',
+            padding: '2px 4px',
+            borderRadius: 3,
+            pointerEvents: 'none',
+          }}
+          className="nodrag nopan"
+        >
+          NO → retry
+        </div>
+      </EdgeLabelRenderer>
+    </>
+  )
+}
+
+const edgeTypes: EdgeTypes = {
+  sourceLabelEdge: SourceLabelEdge,
+  retryEdge: RetryEdge,
+}
+
 // ─── Positions ───────────────────────────────────────────────────────────────
 
 type PosMap = Record<string, { x: number; y: number }>
@@ -158,10 +236,11 @@ const POS_L2: PosMap = {
 
 const POS_L3: PosMap = {
   ...POS_L2,
-  'add-info':   { x: 220, y: 180 },
-  'slot-3c':    { x: 220, y: 330 },
-  'for-each':   { x: 220, y: 470 },
-  'slot-3d':    { x: 220, y: 600 },
+  'add-info':      { x: 220, y: 180 },
+  'slot-3c':       { x: 220, y: 330 },
+  'for-each':      { x: 220, y: 470 },
+  'search-tools':  { x: -80, y: 600 },
+  'query-routing': { x: 220, y: 600 },
 }
 
 const POS_L4: PosMap = {
@@ -275,31 +354,22 @@ function buildNodes(
 
   // ── Level 3+ ──
   if (currentLevel >= 2) {
-    nodes.push(makeAgenticNode('add-info', pos['add-info'], 'additional info?', 'reasoning', { locked: true, isDiamond: true }))
+    nodes.push(makeAgenticNode('add-info', pos['add-info'], 'additional info needed?', 'reasoning', { locked: true, isDiamond: true }))
 
     // slot-3c
     if (currentLevel === 2) {
       nodes.push(
         readOnly
-          ? makeAgenticNode('slot-3c', pos['slot-3c'], 'decompose sub-queries', 'tool', { locked: true })
+          ? makeAgenticNode('slot-3c', pos['slot-3c'], 'decompose query into sub-queries', 'tool', { locked: true })
           : placedOrSlot('slot-3c', pos['slot-3c'], 'query decomposition', placed, wrongSlot, hasSelected)
       )
     } else {
-      nodes.push(makeAgenticNode('slot-3c', pos['slot-3c'], 'decompose sub-queries', 'tool', { locked: true }))
+      nodes.push(makeAgenticNode('slot-3c', pos['slot-3c'], 'decompose query into sub-queries', 'tool', { locked: true }))
     }
 
-    nodes.push(makeAgenticNode('for-each', pos['for-each'], 'for each sub-query', 'reasoning', { locked: true, isDiamond: true }))
-
-    // slot-3d
-    if (currentLevel === 2) {
-      nodes.push(
-        readOnly
-          ? makeAgenticNode('slot-3d', pos['slot-3d'], 'search tools', 'tool', { locked: true })
-          : placedOrSlot('slot-3d', pos['slot-3d'], 'retrieval tooling', placed, wrongSlot, hasSelected)
-      )
-    } else {
-      nodes.push(makeAgenticNode('slot-3d', pos['slot-3d'], 'search tools', 'tool', { locked: true }))
-    }
+    nodes.push(makeAgenticNode('for-each',      pos['for-each'],      'for each sub-query',          'reasoning', { locked: true, isDiamond: true }))
+    nodes.push(makeAgenticNode('search-tools',  pos['search-tools'],  'search tools',                'tool',      { locked: true }))
+    nodes.push(makeAgenticNode('query-routing', pos['query-routing'], 'query routing & processing',  'reasoning', { locked: true }))
   }
 
   // ── Level 4+ ──
@@ -346,30 +416,36 @@ function buildEdges(currentLevel: number, placed: Record<string, AgenticNode>): 
 
   // ── Level 2+ ──
   edges.push({ id: 'e-uq-2a',       source: 'user-query', target: 'slot-2a',  sourceHandle: 'right-s',  targetHandle: 'left-t',   ...edgeStyle('#555') })
-  edges.push({ id: 'e-2a-gr-yes',   source: 'slot-2a',    target: 'gen-resp', sourceHandle: 'right-s',  targetHandle: 'left-t',   label: 'YES', ...edgeStyle('#555') })
+  edges.push({ id: 'e-2a-gr-yes',   source: 'slot-2a',    target: 'gen-resp', sourceHandle: 'right-s',  targetHandle: 'left-t',   label: 'YES', ...edgeStyle('#555'), type: 'sourceLabelEdge' })
   edges.push({ id: 'e-gr-resp',     source: 'gen-resp',   target: 'response', sourceHandle: 'right-s',  targetHandle: 'left-t',   ...edgeStyle('#555') })
-  edges.push({ id: 'e-2b-2a-reads', source: 'slot-2b',    target: 'slot-2a',  sourceHandle: 'bottom-s',  targetHandle: 'top-t',     label: 'reads', markerStart: { type: MarkerType.ArrowClosed, color: '#EF9F27' }, ...edgeStyle('#EF9F27', true) })
+  edges.push({ id: 'e-2b-2a-reads', source: 'slot-2b',    target: 'slot-2a',  sourceHandle: 'bottom-s',  targetHandle: 'top-t',     label: 'reads embeddings', markerStart: { type: MarkerType.ArrowClosed, color: '#EF9F27' }, ...edgeStyle('#EF9F27', true) })
   edges.push({ id: 'e-resp-2b-wb',  source: 'response',   target: 'slot-2b',  sourceHandle: 'top-s',    targetHandle: 'right-t',  label: 'write-back', ...edgeStyle('#EF9F27', true) })
 
   // ── Level 3+ ──
   if (currentLevel >= 2) {
-    edges.push({ id: 'e-2a-ai-no',  source: 'slot-2a',  target: 'add-info', sourceHandle: 'bottom-s', targetHandle: 'top-t',    label: 'NO',  ...edgeStyle('#555') })
-    edges.push({ id: 'e-ai-3c-yes', source: 'add-info', target: 'slot-3c',  sourceHandle: 'bottom-s', targetHandle: 'top-t',    label: 'YES', ...edgeStyle('#555') })
-    edges.push({ id: 'e-ai-gr-no',  source: 'add-info', target: 'gen-resp', sourceHandle: 'right-s',  targetHandle: 'bottom-t', label: 'NO',  ...edgeStyle('#444', true) })
-    edges.push({ id: 'e-3c-fe',     source: 'slot-3c',  target: 'for-each', sourceHandle: 'bottom-s', targetHandle: 'top-t',    ...edgeStyle('#555') })
-    edges.push({ id: 'e-fe-3d',     source: 'for-each', target: 'slot-3d',  sourceHandle: 'bottom-s', targetHandle: 'top-t',    ...edgeStyle('#555') })
+    edges.push({ id: 'e-2a-ai-no',  source: 'slot-2a',  target: 'add-info', sourceHandle: 'bottom-s', targetHandle: 'top-t',    label: 'NO',  ...edgeStyle('#555'), type: 'sourceLabelEdge' })
+    edges.push({ id: 'e-ai-3c-yes', source: 'add-info', target: 'slot-3c',  sourceHandle: 'bottom-s', targetHandle: 'top-t',    label: 'YES', ...edgeStyle('#555'), type: 'sourceLabelEdge' })
+    edges.push({ id: 'e-ai-gr-no',  source: 'add-info', target: 'gen-resp', sourceHandle: 'right-s',  targetHandle: 'bottom-t', label: 'NO',  ...edgeStyle('#555'), type: 'sourceLabelEdge' })
+    edges.push({ id: 'e-3c-fe',  source: 'slot-3c',     target: 'for-each',      sourceHandle: 'bottom-s', targetHandle: 'top-t',   ...edgeStyle('#555') })
+    edges.push({ id: 'e-fe-qr', source: 'for-each',    target: 'query-routing', sourceHandle: 'bottom-s', targetHandle: 'top-t',   ...edgeStyle('#555') })
+    edges.push({ id: 'e-st-qr', source: 'search-tools', target: 'query-routing', sourceHandle: 'right-s', targetHandle: 'left-t',
+      markerStart: { type: MarkerType.ArrowClosed, color: '#5DCAA5' },
+      ...edgeStyle('#5DCAA5'),
+    })
 
     if (currentLevel < 3) {
-      edges.push({ id: 'e-3d-gr', source: 'slot-3d', target: 'gen-resp', sourceHandle: 'right-s', targetHandle: 'bottom-t', ...edgeStyle('#555') })
+      edges.push({ id: 'e-qr-gr', source: 'query-routing', target: 'gen-resp', sourceHandle: 'right-s', targetHandle: 'bottom-t', ...edgeStyle('#555') })
     }
   }
 
   // ── Level 4+ ──
   if (currentLevel >= 3) {
-    edges.push({ id: 'e-3d-4e',     source: 'slot-3d', target: 'slot-4e',  sourceHandle: 'right-s', targetHandle: 'left-t',   ...edgeStyle('#555') })
-    edges.push({ id: 'e-4e-gr-yes', source: 'slot-4e', target: 'gen-resp', sourceHandle: 'top-s',   targetHandle: 'bottom-t', label: 'YES', ...edgeStyle('#555') })
-    const retryColor = placed['slot-4e'] ? '#E24B4A' : '#333'
-    edges.push({ id: 'e-4e-3d-no',  source: 'slot-4e', target: 'slot-3d',  sourceHandle: 'left-s',  targetHandle: 'right-t',  label: 'NO → retry', ...edgeStyle(retryColor, true) })
+    edges.push({ id: 'e-qr-4e',     source: 'query-routing', target: 'slot-4e',  sourceHandle: 'right-s', targetHandle: 'left-t',   ...edgeStyle('#555') })
+    edges.push({ id: 'e-4e-gr-yes', source: 'slot-4e',       target: 'gen-resp', sourceHandle: 'top-s',   targetHandle: 'bottom-t', label: 'YES', ...edgeStyle('#555'), type: 'sourceLabelEdge' })
+    edges.push({ id: 'e-4e-3c-no', source: 'slot-4e', target: 'slot-3c', sourceHandle: 'bottom-s', targetHandle: 'left-t',
+      type: 'retryEdge',
+      markerEnd: { type: MarkerType.ArrowClosed, color: '#555' },
+    } as Edge)
   }
 
   return edges
@@ -403,6 +479,7 @@ export const AgenticFlowCanvas = forwardRef<AgenticCanvasHandle, Props>(
           nodes={nodes}
           edges={edges}
           nodeTypes={nodeTypes}
+          edgeTypes={edgeTypes}
           onNodeClick={handleNodeClick}
           onInit={setRfInstance}
           nodesDraggable={false}

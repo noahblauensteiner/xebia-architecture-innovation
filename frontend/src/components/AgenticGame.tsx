@@ -167,6 +167,12 @@ export function AgenticGame({ onExit, onDrawOwn }: Props) {
                   Draw your own →
                 </button>
               </div>
+              <button
+                onClick={onExit}
+                className="w-full border border-gray-800 hover:border-gray-600 text-gray-500 hover:text-gray-300 font-bold px-4 py-3 rounded-xl text-sm transition-colors mt-1"
+              >
+                ← Back to home
+              </button>
             </div>
           </div>
         </div>
@@ -241,7 +247,7 @@ export function AgenticGame({ onExit, onDrawOwn }: Props) {
             <div className="absolute top-3 right-3 w-52 flex flex-col gap-1.5 rounded-xl border border-gray-700 bg-gray-950/90 backdrop-blur-sm p-3 shadow-lg pointer-events-none">
               <span className="text-[10px] uppercase tracking-widest text-gray-500">How it works</span>
               <p className="text-xs text-gray-400 leading-relaxed">
-                <span className="text-gray-200 font-medium">Select a component</span> from the left, then tap a <span className="text-gray-200 font-medium">drop slot</span> on the diagram to place it.
+                <span className="text-gray-200 font-medium">Select a component</span> from the left, then tap a <span className="text-purple-400 font-medium">purple drop slot</span> on the diagram to place it.
               </p>
             </div>
           )}
