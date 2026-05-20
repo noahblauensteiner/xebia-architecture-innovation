@@ -8,12 +8,13 @@ import { FileTree } from './components/FileTree'
 import { QRDisplay } from './components/QRDisplay'
 import { WelcomeScreen } from './components/WelcomeScreen'
 import { ChallengeScreen } from './components/ChallengeScreen'
+import { AgenticGame } from './components/AgenticGame'
 import { useCanvasState } from './hooks/useCanvasState'
 import { generateProject } from './api/generate'
 import type { ModuleNodeData } from './components/ModuleNode'
 import xebiaPurple from './xebia_purple.png'
 
-type AppMode = 'design' | 'challenge'
+type AppMode = 'design' | 'challenge' | 'agentic'
 
 function toPackageName(projectName: string): string {
   return 'com.xebia.' + projectName.toLowerCase().replace(/[^a-z0-9]/g, '')
@@ -128,11 +129,20 @@ export default function App() {
         <WelcomeScreen
           onStart={() => setWelcomed(true)}
           onChallenge={() => { setMode('challenge'); setWelcomed(true) }}
+          onAgentic={() => { setMode('agentic'); setWelcomed(true) }}
         />
       )}
       {welcomed && mode === 'challenge' && (
         <div className="fixed inset-0 z-40">
           <ChallengeScreen onExit={() => { setMode('design'); setWelcomed(false) }} />
+        </div>
+      )}
+      {welcomed && mode === 'agentic' && (
+        <div className="fixed inset-0 z-40">
+          <AgenticGame
+            onExit={() => { setMode('design'); setWelcomed(false) }}
+            onDrawOwn={() => { setMode('design'); setWelcomed(true) }}
+          />
         </div>
       )}
 

@@ -3,9 +3,10 @@ import xebiaWhite from '../xebia_white.png'
 interface Props {
   onStart: () => void
   onChallenge: () => void
+  onAgentic: () => void
 }
 
-export function WelcomeScreen({ onStart, onChallenge }: Props) {
+export function WelcomeScreen({ onStart, onChallenge, onAgentic }: Props) {
   return (
     <div className="fixed inset-0 z-50 bg-[#0d0d12] flex flex-col">
 
@@ -36,37 +37,40 @@ export function WelcomeScreen({ onStart, onChallenge }: Props) {
       {/* Split main */}
       <div className="flex flex-1 overflow-hidden">
 
-        {/* Left: Draw */}
+        {/* Left: Agentic AI Workflow */}
         <div
-          onClick={onStart}
+          onClick={onAgentic}
           className="flex-1 flex flex-col items-center justify-center gap-10 px-16 py-12 cursor-pointer hover:bg-white/[0.02] transition-colors"
         >
+          {/* RAG pipeline icon */}
           <svg width="80" height="56" viewBox="0 0 80 56" fill="none" aria-hidden>
-            <rect x="1" y="18" width="20" height="20" rx="3" stroke="#64235c" strokeWidth="1.5"/>
-            <rect x="30" y="18" width="20" height="20" rx="3" stroke="#64235c" strokeWidth="1.5"/>
-            <rect x="59" y="18" width="20" height="20" rx="3" stroke="#64235c" strokeWidth="1.5"/>
-            <line x1="21" y1="28" x2="30" y2="28" stroke="#64235c" strokeWidth="1.5"/>
-            <line x1="50" y1="28" x2="59" y2="28" stroke="#64235c" strokeWidth="1.5"/>
-            <polyline points="26,24 30,28 26,32" stroke="#64235c" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
-            <polyline points="55,24 59,28 55,32" stroke="#64235c" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
+            <circle cx="12" cy="28" r="8" stroke="#AFA9EC" strokeWidth="1.5" fill="#EEEDFE" fillOpacity="0.15"/>
+            <circle cx="40" cy="28" r="8" stroke="#5DCAA5" strokeWidth="1.5" fill="#E1F5EE" fillOpacity="0.15"/>
+            <circle cx="68" cy="28" r="8" stroke="#EF9F27" strokeWidth="1.5" fill="#FAEEDA" fillOpacity="0.15"/>
+            <line x1="20" y1="28" x2="32" y2="28" stroke="#555" strokeWidth="1.5"/>
+            <line x1="48" y1="28" x2="60" y2="28" stroke="#555" strokeWidth="1.5"/>
+            <polyline points="27,24 32,28 27,32" stroke="#555" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
+            <polyline points="55,24 60,28 55,32" stroke="#555" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
+            <path d="M 40 20 Q 40 10 52 10 Q 64 10 64 20" stroke="#EF9F27" strokeWidth="1" strokeDasharray="3 2" fill="none"/>
           </svg>
 
           <div className="flex flex-col gap-3 max-w-xs text-center">
             <h2 className="text-[2rem] font-bold text-white leading-tight">
-              Draw your architecture
+              Agentic AI Workflow
             </h2>
             <p className="text-[0.875rem] text-gray-500 leading-relaxed">
-              Place modules on a canvas, draw dependency arrows, and score your design
-              against 10 principles of solid architecture. Walk away with a generated
-              Kotlin multi-module project — ready to build on.
+              Build a RAG pipeline level by level
+            </p>
+            <p className="text-[0.875rem] text-gray-500 leading-relaxed">
+              Assemble an agentic retrieval-augmented generation system one component at a time across four escalating levels.
             </p>
           </div>
 
           <button
-            onClick={(e) => { e.stopPropagation(); onStart() }}
-            className="bg-xavi hover:bg-[#7a2d72] text-white text-sm font-bold px-8 py-3 rounded-xl transition-colors"
+            onClick={(e) => { e.stopPropagation(); onAgentic() }}
+            className="bg-[#6B27BF] hover:bg-[#5a20a0] text-white text-sm font-bold px-8 py-3 rounded-xl transition-colors"
           >
-            Start drawing
+            Agentic AI Workflow
           </button>
         </div>
 
@@ -99,7 +103,7 @@ export function WelcomeScreen({ onStart, onChallenge }: Props) {
 
           <div className="flex flex-col gap-3 max-w-xs text-center">
             <h2 className="text-[2rem] font-bold text-white leading-tight">
-              Take the challenge
+              Accept Challenge
             </h2>
             <p className="text-[0.875rem] text-gray-500 leading-relaxed">
               Three escalating levels — module boundaries, clean architecture, agentic systems.
@@ -111,14 +115,24 @@ export function WelcomeScreen({ onStart, onChallenge }: Props) {
             onClick={(e) => { e.stopPropagation(); onChallenge() }}
             className="border border-white/20 hover:border-white/40 hover:text-white text-gray-400 text-sm font-bold px-8 py-3 rounded-xl transition-colors"
           >
-            How hot can you go?
+            Accept Challenge
           </button>
         </div>
 
       </div>
 
+      {/* Secondary draw link */}
+      <div className="flex justify-center pb-4 flex-shrink-0">
+        <button
+          onClick={onStart}
+          className="text-gray-600 hover:text-gray-400 transition-colors text-[0.875rem]"
+        >
+          or draw your own architecture
+        </button>
+      </div>
+
       {/* Privacy note */}
-      <footer className="flex justify-center px-8 py-5 flex-shrink-0">
+      <footer className="flex justify-center px-8 pb-5 flex-shrink-0">
         <p className="text-[11px] text-gray-700">
           Nothing you draw ever leaves this screen — unless you choose to publish your generated repo to GitHub.
         </p>
