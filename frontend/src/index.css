@@ -45,21 +45,15 @@ body {
 }
 
 .edge-label {
-  font-size: 10px;
+  font-size: 13px;
 }
 
-@media (max-width: 640px) {
-  .edge-label {
-    font-size: 13px;
-  }
+.react-flow__controls {
+  left: auto !important;
+  right: 10px !important;
 }
 
 @media (max-width: 1024px) {
-  .react-flow__controls {
-    left: auto !important;
-    right: 10px !important;
-  }
-
   .react-flow__handle-source {
     position: relative;
   }
