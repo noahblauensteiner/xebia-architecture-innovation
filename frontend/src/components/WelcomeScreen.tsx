@@ -58,7 +58,7 @@ export function WelcomeScreen({ onStart, onChallenge, onAgentic }: Props) {
           className="flex-1 flex flex-col items-center justify-center gap-10 px-16 py-12 cursor-pointer hover:bg-white/[0.02] transition-colors"
         >
           {/* RAG pipeline icon */}
-          <svg width="80" height="56" viewBox="0 0 80 56" fill="none" aria-hidden>
+          <svg width="140" height="98" viewBox="0 0 80 56" fill="none" aria-hidden>
             <circle cx="12" cy="28" r="8" stroke="#AFA9EC" strokeWidth="1.5" fill="#EEEDFE" fillOpacity="0.15"/>
             <circle cx="40" cy="28" r="8" stroke="#5DCAA5" strokeWidth="1.5" fill="#E1F5EE" fillOpacity="0.15"/>
             <circle cx="68" cy="28" r="8" stroke="#EF9F27" strokeWidth="1.5" fill="#FAEEDA" fillOpacity="0.15"/>
