@@ -1,4 +1,6 @@
 import xebiaWhite from '../xebia_white.png'
+import kotlinConf from '../kotlinconf2026.png'
+import legoFigure from '../lego.png'
 
 interface Props {
   onStart: () => void
@@ -10,28 +12,41 @@ export function WelcomeScreen({ onStart, onChallenge, onAgentic }: Props) {
   return (
     <div className="fixed inset-0 z-50 bg-[#0d0d12] flex flex-col">
 
-      {/* Header */}
+      {/* Header — identity is centred absolutely so it overlaps and saves vertical space */}
       <header className="relative flex items-center px-8 py-5 flex-shrink-0">
         <a
           href="https://xebia.com"
           target="_blank"
           rel="noopener noreferrer"
-          className="hover:opacity-70 transition-opacity"
+          className="hover:opacity-70 transition-opacity self-start pt-1"
         >
-          <img src={xebiaWhite} alt="Xebia" className="h-5" />
+          <img src={xebiaWhite} alt="Xebia" className="h-20" />
         </a>
-        <span className="absolute left-1/2 -translate-x-1/2 text-[11px] font-mono tracking-[0.3em] text-gray-700 uppercase">
-          XAVI
-        </span>
-        <span className="ml-auto text-xs text-gray-600 font-mono">KotlinConf 2026</span>
+        <div className="absolute left-1/2 -translate-x-1/2 flex flex-col items-center gap-1">
+          <h1 className="text-4xl font-bold text-white leading-tight">
+            Meet <span className="text-[#6B27BF] text-6xl">XAVI</span>
+          </h1>
+          <p className="text-sm text-gray-500">our Xebian Architecture Visualization Innovation</p>
+        </div>
+        <img src={kotlinConf} alt="KotlinConf 2026" className="ml-auto h-32 overflow-visible" />
       </header>
 
-      {/* Identity */}
-      <div className="flex flex-col items-center gap-1.5 pt-6 pb-2 flex-shrink-0">
-        <h1 className="text-4xl font-bold text-white leading-tight">
-          Meet <span className="text-xavi text-6xl">XAVI</span>
-        </h1>
-        <p className="text-sm text-gray-500">our Xebian Architecture Visualization Innovation</p>
+      {/* Lego incentive row */}
+      <div className="relative flex items-center justify-center px-8 py-8 flex-shrink-0">
+        <div className="flex flex-col text-center">
+          <span style={{ fontSize: '2.8rem', fontWeight: 700, color: '#fff', lineHeight: 1.15 }}>
+            Solve the challenge,
+          </span>
+          <span style={{ fontSize: '2.8rem', fontWeight: 700, color: '#EF9F27', lineHeight: 1.15 }}>
+            take home LEGO.
+          </span>
+        </div>
+        <img
+          src={legoFigure}
+          alt="LEGO figure"
+          className="hidden sm:block absolute left-[65%]"
+          style={{ height: 200, width: 'auto', transform: 'rotate(6deg)' }}
+        />
       </div>
 
       {/* Split main */}
@@ -59,10 +74,7 @@ export function WelcomeScreen({ onStart, onChallenge, onAgentic }: Props) {
               Agentic AI Workflow
             </h2>
             <p className="text-[0.875rem] text-gray-500 leading-relaxed">
-              Build a RAG pipeline level by level
-            </p>
-            <p className="text-[0.875rem] text-gray-500 leading-relaxed">
-              Assemble an agentic retrieval-augmented generation system one component at a time across four escalating levels.
+              Assemble an <span className="text-[#6B27BF] font-semibold">agentic retrieval-augmented generation</span> system one component at a time, going from basic to the full workflow learning about different parts along the way
             </p>
           </div>
 
@@ -70,7 +82,7 @@ export function WelcomeScreen({ onStart, onChallenge, onAgentic }: Props) {
             onClick={(e) => { e.stopPropagation(); onAgentic() }}
             className="bg-[#6B27BF] hover:bg-[#5a20a0] text-white text-sm font-bold px-8 py-3 rounded-xl transition-colors"
           >
-            Agentic AI Workflow
+            Accept challenge
           </button>
         </div>
 
@@ -86,36 +98,37 @@ export function WelcomeScreen({ onStart, onChallenge, onAgentic }: Props) {
           onClick={onChallenge}
           className="flex-1 flex flex-col items-center justify-center gap-10 px-16 py-12 cursor-pointer hover:bg-white/[0.02] transition-colors"
         >
-          <div className="flex flex-col gap-1.5 w-52">
-            <div className="flex items-center gap-3">
-              <span className="text-[10px] font-mono text-gray-600 w-12 text-right shrink-0">Warm</span>
-              <div className="flex-1 h-5 rounded-sm bg-amber-500/70" />
-            </div>
-            <div className="flex items-center gap-3">
-              <span className="text-[10px] font-mono text-gray-600 w-12 text-right shrink-0">Hot</span>
-              <div className="flex-1 h-5 rounded-sm bg-orange-500/80" />
-            </div>
-            <div className="flex items-center gap-3">
-              <span className="text-[10px] font-mono text-gray-600 w-12 text-right shrink-0">Blazing</span>
-              <div className="flex-1 h-5 rounded-sm bg-red-600/90" />
-            </div>
-          </div>
+          <svg width="80" height="92" viewBox="0 0 80 92" fill="none" aria-hidden>
+            <polygon
+              points="40,4 76,24 76,68 40,88 4,68 4,24"
+              stroke="#6B27BF"
+              strokeWidth="2"
+              fill="#6B27BF"
+              fillOpacity="0.15"
+            />
+            <polygon
+              points="40,16 64,30 64,62 40,76 16,62 16,30"
+              stroke="#6B27BF"
+              strokeWidth="1.5"
+              strokeOpacity="0.5"
+              fill="none"
+            />
+          </svg>
 
           <div className="flex flex-col gap-3 max-w-xs text-center">
-            <h2 className="text-[2rem] font-bold text-white leading-tight">
-              Accept Challenge
+            <h2 className="text-[2rem] font-bold text-white leading-tight whitespace-nowrap">
+              Clean Software Architecture
             </h2>
             <p className="text-[0.875rem] text-gray-500 leading-relaxed">
-              Three escalating levels — module boundaries, clean architecture, agentic systems.
-              Fix the flaws in a broken design and learn what makes Kotlin services production-ready.
+              Learn how to use <span className="text-[#6B27BF] font-semibold">ports &amp; adapters architecture</span> to keep your business logic safe from external systems and dependencies
             </p>
           </div>
 
           <button
             onClick={(e) => { e.stopPropagation(); onChallenge() }}
-            className="border border-white/20 hover:border-white/40 hover:text-white text-gray-400 text-sm font-bold px-8 py-3 rounded-xl transition-colors"
+            className="bg-[#6B27BF] hover:bg-[#5a20a0] text-white text-sm font-bold px-8 py-3 rounded-xl transition-colors"
           >
-            Accept Challenge
+            Accept challenge
           </button>
         </div>
 
@@ -127,14 +140,14 @@ export function WelcomeScreen({ onStart, onChallenge, onAgentic }: Props) {
           onClick={onStart}
           className="text-gray-600 hover:text-gray-400 transition-colors text-[0.875rem]"
         >
-          or draw your own architecture
+          or <span className="text-[#6B27BF] font-semibold">draw your own architecture</span>
         </button>
       </div>
 
       {/* Privacy note */}
       <footer className="flex justify-center px-8 pb-5 flex-shrink-0">
         <p className="text-[11px] text-gray-700">
-          Nothing you draw ever leaves this screen — unless you choose to publish your generated repo to GitHub.
+          Nothing you draw ever leaves this screen!
         </p>
       </footer>
 
