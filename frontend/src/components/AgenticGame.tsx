@@ -244,7 +244,7 @@ export function AgenticGame({ onExit, onDrawOwn }: Props) {
 
           {/* How-it-works hint (mirrors challenge screen info box) */}
           {!levelSolved && (
-            <div className="absolute top-3 right-3 w-52 flex flex-col gap-1.5 rounded-xl border border-gray-700 bg-gray-950/90 backdrop-blur-sm p-3 shadow-lg pointer-events-none">
+            <div className="absolute top-3 left-3 lg:left-auto lg:right-3 w-52 flex flex-col gap-1.5 rounded-xl border border-gray-700 bg-gray-950/90 backdrop-blur-sm p-3 shadow-lg pointer-events-none">
               <span className="text-[10px] uppercase tracking-widest text-gray-500">How it works</span>
               <p className="text-xs text-gray-400 leading-relaxed">
                 <span className="text-gray-200 font-medium">Select a component</span> from the left, then tap a <span className="text-purple-400 font-medium">purple drop slot</span> on the diagram to place it.
@@ -259,7 +259,7 @@ export function AgenticGame({ onExit, onDrawOwn }: Props) {
           )}
 
           {selected && !wrongMsg && (
-            <div className="absolute bottom-6 left-1/2 -translate-x-1/2 bg-purple-950 border border-purple-700 text-purple-300 text-xs px-4 py-2.5 rounded-xl shadow-lg whitespace-nowrap z-10 animate-fade-in">
+            <div className="absolute bottom-6 right-4 lg:left-1/2 lg:right-auto lg:-translate-x-1/2 bg-purple-950 border border-purple-700 text-purple-300 text-xs px-4 py-2.5 rounded-xl shadow-lg whitespace-nowrap z-10 animate-fade-in">
               Placing: <span className="font-semibold">{selected.label}</span> — tap a slot
             </div>
           )}

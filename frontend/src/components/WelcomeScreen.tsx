@@ -58,7 +58,7 @@ export function WelcomeScreen({ onStart, onChallenge, onAgentic }: Props) {
           className="flex-1 flex flex-col items-center justify-center gap-10 px-16 py-12 cursor-pointer hover:bg-white/[0.02] transition-colors"
         >
           {/* RAG pipeline icon */}
-          <svg width="140" height="98" viewBox="0 0 80 56" fill="none" aria-hidden>
+          <svg width="140" height="98" viewBox="0 0 80 56" fill="none" aria-hidden className="hidden lg:block">
             <circle cx="12" cy="28" r="8" stroke="#AFA9EC" strokeWidth="1.5" fill="#EEEDFE" fillOpacity="0.15"/>
             <circle cx="40" cy="28" r="8" stroke="#5DCAA5" strokeWidth="1.5" fill="#E1F5EE" fillOpacity="0.15"/>
             <circle cx="68" cy="28" r="8" stroke="#EF9F27" strokeWidth="1.5" fill="#FAEEDA" fillOpacity="0.15"/>
@@ -96,9 +96,9 @@ export function WelcomeScreen({ onStart, onChallenge, onAgentic }: Props) {
         {/* Right: Challenge */}
         <div
           onClick={onChallenge}
-          className="flex-1 flex flex-col items-center justify-center gap-10 px-16 py-12 cursor-pointer hover:bg-white/[0.02] transition-colors"
+          className="flex-1 flex flex-col items-center justify-center gap-10 px-8 lg:px-16 py-12 cursor-pointer hover:bg-white/[0.02] transition-colors overflow-hidden"
         >
-          <svg width="80" height="92" viewBox="0 0 80 92" fill="none" aria-hidden>
+          <svg width="80" height="92" viewBox="0 0 80 92" fill="none" aria-hidden className="hidden lg:block">
             <polygon
               points="40,4 76,24 76,68 40,88 4,68 4,24"
               stroke="#6B27BF"
@@ -116,7 +116,7 @@ export function WelcomeScreen({ onStart, onChallenge, onAgentic }: Props) {
           </svg>
 
           <div className="flex flex-col gap-3 max-w-xs text-center">
-            <h2 className="text-[2rem] font-bold text-white leading-tight whitespace-nowrap">
+            <h2 className="text-[2rem] font-bold text-white leading-tight">
               Clean Software Architecture
             </h2>
             <p className="text-[0.875rem] text-gray-500 leading-relaxed">

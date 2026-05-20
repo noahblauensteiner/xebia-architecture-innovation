@@ -163,14 +163,13 @@ function SourceLabelEdge({ sourceX, sourceY, targetX, targetY, sourcePosition, t
             style={{
               position: 'absolute',
               transform: `translate(-50%, -50%) translate(${labelX}px,${labelY}px)`,
-              fontSize: 10,
               color: '#777',
               background: '#111827',
               padding: '2px 4px',
               borderRadius: 3,
               pointerEvents: 'none',
             }}
-            className="nodrag nopan"
+            className="nodrag nopan edge-label"
           >
             {String(label)}
           </div>
@@ -195,14 +194,13 @@ function RetryEdge({ sourceX, sourceY, targetX, targetY, markerEnd }: EdgeProps)
           style={{
             position: 'absolute',
             transform: `translate(-50%, -50%) translate(${labelX}px,${labelY}px)`,
-            fontSize: 10,
             color: '#666',
             background: '#111827',
             padding: '2px 4px',
             borderRadius: 3,
             pointerEvents: 'none',
           }}
-          className="nodrag nopan"
+          className="nodrag nopan edge-label"
         >
           NO → retry
         </div>
