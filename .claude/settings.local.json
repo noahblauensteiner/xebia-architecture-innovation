@@ -9,7 +9,9 @@
       "Bash(npm install *)",
       "Bash(npx tsc *)",
       "Bash(open *)",
-      "Bash(curl -s http://localhost:5174)"
+      "Bash(curl -s http://localhost:5174)",
+      "Bash(git -C /Users/noah/Desktop/dev/xebia-architecture-innovation diff HEAD -- frontend/src/components/WelcomeScreen.tsx)",
+      "Bash(git *)"
     ]
   }
 }
