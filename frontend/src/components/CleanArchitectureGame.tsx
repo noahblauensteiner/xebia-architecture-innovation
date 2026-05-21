@@ -301,6 +301,7 @@ function HexFlowCanvas({ reveal }: { reveal: CanvasReveal }) {
 
   return (
     <ReactFlow nodes={nodes} edges={edges} nodeTypes={nodeTypes}
+      onNodesChange={() => {}} onEdgesChange={() => {}}
       fitView fitViewOptions={{ padding: 0.15 }} onInit={setRfi}
       nodesDraggable={false} nodesConnectable={false} elementsSelectable={false}
       panOnDrag zoomOnScroll minZoom={0.3} maxZoom={2} className="bg-gray-900">
@@ -476,6 +477,7 @@ function HexFlowCanvas2({ reveal }: { reveal: CanvasReveal }) {
 
   return (
     <ReactFlow nodes={nodes} edges={edges} nodeTypes={nodeTypes}
+      onNodesChange={() => {}} onEdgesChange={() => {}}
       fitView fitViewOptions={{ padding: 0.12 }} onInit={setRfi}
       nodesDraggable={false} nodesConnectable={false} elementsSelectable={false}
       panOnDrag zoomOnScroll minZoom={0.2} maxZoom={2} className="bg-gray-900">
