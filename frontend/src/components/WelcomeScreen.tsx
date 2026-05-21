@@ -6,9 +6,10 @@ interface Props {
   onStart: () => void
   onChallenge: () => void
   onAgentic: () => void
+  onKotlinConfClick?: () => void
 }
 
-export function WelcomeScreen({ onStart, onChallenge, onAgentic }: Props) {
+export function WelcomeScreen({ onStart, onChallenge, onAgentic, onKotlinConfClick }: Props) {
   return (
     <div className="fixed inset-0 z-50 bg-[#0d0d12] flex flex-col">
 
@@ -28,7 +29,9 @@ export function WelcomeScreen({ onStart, onChallenge, onAgentic }: Props) {
           </h1>
           <p className="text-sm text-gray-500">our Xebian Architecture Visualization Innovation</p>
         </div>
-        <img src={kotlinConf} alt="KotlinConf 2026" className="ml-auto h-32 overflow-visible" />
+        <button onClick={onKotlinConfClick} className="ml-auto cursor-default focus:outline-none" tabIndex={-1} style={{ background: 'none', border: 'none', padding: 0 }}>
+          <img src={kotlinConf} alt="KotlinConf 2026" className="h-32 overflow-visible" />
+        </button>
       </header>
 
       {/* Lego incentive row */}
