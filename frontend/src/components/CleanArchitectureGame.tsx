@@ -3,14 +3,15 @@ import { useNavigate } from 'react-router-dom'
 import confetti from 'canvas-confetti'
 import {
   ReactFlow, Background, Controls, Handle, Position, MarkerType,
-  type Node, type Edge, type NodeTypes, type NodeProps, type ReactFlowInstance,
+  BaseEdge, EdgeLabelRenderer, getSmoothStepPath,
+  type Node, type Edge, type NodeTypes, type EdgeTypes, type NodeProps, type EdgeProps, type ReactFlowInstance,
 } from '@xyflow/react'
 import xebiaPurple from '../xebia_purple.png'
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
 type Phase = 'quiz' | 'solution' | 'complete'
-type CanvasReveal = 'initial' | 'step1' | 'step2'
+type CanvasReveal = 'initial' | 'step1' | 'step2' | 'step3'
 
 // ─── Color palette ────────────────────────────────────────────────────────────
 
@@ -20,6 +21,7 @@ const C = {
   adapter:   { bg: '#281408', border: '#C96A30', color: '#F0997B' },
   external:  { bg: '#2a0e0e', border: '#C44040', color: '#E27070' },
   violation: { bg: '#2a0e10', border: '#E24B4A', color: '#FF6060' },
+  unit:      { bg: '#0a1e0a', border: '#4ade80', color: '#86efac' },
 }
 
 // ─── Quiz data ────────────────────────────────────────────────────────────────
@@ -41,6 +43,14 @@ const L2_QUIZ: QuizOption[] = [
   { id: 'D', text: 'OrderJpaRepository should be inside the hexagon since it\'s the only component that knows the full order data structure', correct: false },
 ]
 const L2_CORRECT = new Set(L2_QUIZ.filter(o => o.correct).map(o => o.id))
+
+const L3_QUIZ: QuizOption[] = [
+  { id: 'A', text: 'Integration tests must always live in the same module as the code they test — moving them breaks the test classpath', correct: false },
+  { id: 'B', text: 'Spring cannot reuse its context across modules — each starts its own, making the test suite slower', correct: true },
+  { id: 'C', text: 'Tests are too close to OrderService — unit and integration tests should live in separate top-level projects', correct: false },
+  { id: 'D', text: 'order-core and order-in-rest pull in database dependencies just to run tests, polluting modules that should have zero infrastructure knowledge', correct: true },
+]
+const L3_CORRECT = new Set(L3_QUIZ.filter(o => o.correct).map(o => o.id))
 
 // ─── HexBgNode ────────────────────────────────────────────────────────────────
 
@@ -487,24 +497,262 @@ function HexFlowCanvas2({ reveal }: { reveal: CanvasReveal }) {
   )
 }
 
+// ─── Above-label edge (label floats above the midpoint) ──────────────────────
+
+function AboveLabelEdge({ sourceX, sourceY, targetX, targetY, sourcePosition, targetPosition, markerEnd, style, label }: EdgeProps) {
+  const [path, labelX, labelY] = getSmoothStepPath({ sourceX, sourceY, sourcePosition, targetX, targetY, targetPosition })
+  return (
+    <>
+      <BaseEdge path={path} markerEnd={markerEnd} style={style} />
+      {label && (
+        <EdgeLabelRenderer>
+          <div style={{
+            position: 'absolute',
+            transform: `translate(-50%,-120%) translate(${labelX}px,${labelY}px)`,
+            background: 'rgba(0,0,0,0.75)', color: 'rgba(255,255,255,0.70)',
+            fontSize: 13, padding: '2px 5px', borderRadius: 3, pointerEvents: 'none',
+            whiteSpace: 'nowrap',
+          }} className="nodrag nopan">
+            {String(label)}
+          </div>
+        </EdgeLabelRenderer>
+      )}
+    </>
+  )
+}
+
+const edgeTypes: EdgeTypes = { aboveLabel: AboveLabelEdge }
+
+// ─── Level 3 canvas ───────────────────────────────────────────────────────────
+
+const MOD_INT_TESTS_X = -250
+const MOD_INT_TESTS_Y = 380
+
+function HexFlowCanvas3({ reveal }: { reveal: CanvasReveal }) {
+  const [rfi, setRfi] = useState<ReactFlowInstance | null>(null)
+  useEffect(() => {
+    if (rfi) setTimeout(() => rfi.fitView({ padding: 0.13 }), 50)
+  }, [reveal, rfi])
+
+  const nodes = useMemo<Node[]>(() => [
+    // ── Module boxes (zIndex 0) ──
+    {
+      id: 'modInRest3', type: 'moduleBox',
+      position: { x: -660, y: -45 },
+      data: { label: 'order-in-rest', w: 175, h: reveal === 'initial' ? 160 : 80 } satisfies ModuleBoxData,
+      draggable: false, selectable: false, focusable: false,
+      zIndex: 0, style: { border: 'none', background: 'transparent', padding: 0 },
+    },
+    {
+      id: 'modOutPersistence3', type: 'moduleBox',
+      position: { x: 490, y: -45 },
+      data: { label: 'order-out-persistence', w: 165, h: 80 } satisfies ModuleBoxData,
+      draggable: false, selectable: false, focusable: false,
+      zIndex: 0, style: { border: 'none', background: 'transparent', padding: 0 },
+    },
+    ...(reveal === 'step1' || reveal === 'step2' || reveal === 'step3' ? [{
+      id: 'modOrderIntTests', type: 'moduleBox',
+      position: { x: MOD_INT_TESTS_X, y: MOD_INT_TESTS_Y },
+      data: { label: 'order-integration-tests', w: 520, h: 130 } satisfies ModuleBoxData,
+      draggable: false, selectable: false, focusable: false,
+      zIndex: 0, style: { border: 'none', background: 'transparent', padding: 0 },
+    }] : []),
+    // ── Hexagon (zIndex 1) ──
+    {
+      id: 'hexbg', type: 'hexBg',
+      position: { x: -HEX_W / 2, y: -HEX_H / 2 }, data: {},
+      draggable: false, selectable: false, focusable: false,
+      zIndex: 1, style: { border: 'none', background: 'transparent', padding: 0 },
+    },
+    // ── L2 final-state service nodes (zIndex 2) ──
+    {
+      id: 'reactUI3', type: 'reactUI',
+      position: { x: -601, y: -185 }, data: {},
+      draggable: false, selectable: false, zIndex: 2,
+      style: { background: 'transparent', border: 'none', padding: 0 },
+    },
+    {
+      id: 'restController3', type: 'service',
+      position: { x: -630, y: -18 },
+      data: { label: 'RestController', ...C.adapter } satisfies ServiceData,
+      draggable: false, selectable: false, zIndex: 2,
+    },
+    {
+      id: 'placeOrderUseCase3', type: 'service',
+      position: { x: -375, y: -22 },
+      data: { label: 'PlaceOrderUseCase', sub: '«interface»', dashed: true, ...C.iface } satisfies ServiceData,
+      draggable: false, selectable: false, zIndex: 2,
+    },
+    {
+      id: 'orderService3', type: 'service',
+      position: { x: -60, y: -22 },
+      data: { label: 'OrderService', sub: 'business logic', ...C.service } satisfies ServiceData,
+      draggable: false, selectable: false, zIndex: 2,
+    },
+    {
+      id: 'orderPersistencePort3', type: 'service',
+      position: { x: 205, y: -22 },
+      data: { label: 'OrderPersistencePort', sub: '«interface»', dashed: true, ...C.iface } satisfies ServiceData,
+      draggable: false, selectable: false, zIndex: 2,
+    },
+    {
+      id: 'jpaRepo3', type: 'service',
+      position: { x: 500, y: -18 },
+      data: { label: 'OrderJpaRepository', ...C.adapter } satisfies ServiceData,
+      draggable: false, selectable: false, zIndex: 2,
+    },
+    {
+      id: 'postgreSQL3', type: 'dbCylinder',
+      position: { x: 500, y: -185 },
+      data: { label: 'PostgreSQL' } satisfies DBData,
+      draggable: false, selectable: false, zIndex: 2,
+    },
+    // ── Violation: IntegrationTest inside order-in-rest (initial only) ──
+    ...(reveal === 'initial' ? [{
+      id: 'integTestRest', type: 'service',
+      position: { x: -635, y: 58 },
+      data: { label: 'IntegrationTest', showBadge: true, ...C.violation } satisfies ServiceData,
+      draggable: false, selectable: false, zIndex: 2,
+    }] : []),
+    // ── Violation: OrderServiceIntegrationTest inside hexagon (initial + step1) ──
+    ...(reveal === 'initial' || reveal === 'step1' ? [{
+      id: 'orderSvcIntTest', type: 'service',
+      position: { x: -55, y: 160 },
+      data: { label: 'OrderServiceIntegrationTest', showBadge: true, ...C.violation } satisfies ServiceData,
+      draggable: false, selectable: false, zIndex: 2,
+    }] : []),
+    // ── IntegrationTest in order-integration-tests (step1+) ──
+    ...(reveal === 'step1' || reveal === 'step2' || reveal === 'step3' ? [{
+      id: 'integTestInModule', type: 'service',
+      position: { x: MOD_INT_TESTS_X + 20, y: MOD_INT_TESTS_Y + 42 },
+      data: { label: 'IntegrationTest', ...C.adapter } satisfies ServiceData,
+      draggable: false, selectable: false, zIndex: 2,
+    }] : []),
+    // ── OrderServiceIntegrationTest in order-integration-tests (step2+) ──
+    ...(reveal === 'step2' || reveal === 'step3' ? [{
+      id: 'orderSvcIntTestInModule', type: 'service',
+      position: { x: MOD_INT_TESTS_X + 270, y: MOD_INT_TESTS_Y + 42 },
+      data: { label: 'OrderServiceIntegrationTest', ...C.adapter } satisfies ServiceData,
+      draggable: false, selectable: false, zIndex: 2,
+    }] : []),
+    // ── OrderServiceTest unit test inside hexagon (step2+) ──
+    ...(reveal === 'step2' || reveal === 'step3' ? [{
+      id: 'orderServiceTest', type: 'service',
+      position: { x: -55, y: -155 },
+      data: { label: 'OrderServiceTest', ...C.unit } satisfies ServiceData,
+      draggable: false, selectable: false, zIndex: 2,
+    }] : []),
+  ], [reveal])
+
+  const edges = useMemo<Edge[]>(() => [
+    // ── L2 final-state edges (all reveals) ──
+    {
+      id: 'uiToRc3', source: 'reactUI3', sourceHandle: 'bottom-s',
+      target: 'restController3', targetHandle: 'top-t',
+      label: 'HTTP request', ...ED,
+      style: { stroke: GRAY, strokeWidth: 2 }, markerEnd: ARROW(GRAY),
+    },
+    {
+      id: 'rcCallsPort3', source: 'restController3', sourceHandle: 'right-s',
+      target: 'placeOrderUseCase3', targetHandle: 'left-t',
+      label: 'calls', ...ED,
+      style: { stroke: C.adapter.border, strokeWidth: 2 }, markerEnd: ARROW(C.adapter.border),
+    },
+    {
+      id: 'svcImplements3', source: 'orderService3', sourceHandle: 'left-s',
+      target: 'placeOrderUseCase3', targetHandle: 'right-t',
+      label: 'implements', ...ED,
+      style: { stroke: C.service.border, strokeWidth: 2 }, markerEnd: ARROW(C.service.border),
+    },
+    {
+      id: 'svcCallsOutPort3', source: 'orderService3', sourceHandle: 'right-s',
+      target: 'orderPersistencePort3', targetHandle: 'left-t',
+      label: 'calls', ...ED,
+      style: { stroke: C.iface.border, strokeWidth: 2 }, markerEnd: ARROW(C.iface.border),
+    },
+    {
+      id: 'jpaImplPort3', source: 'jpaRepo3', sourceHandle: 'left-s',
+      target: 'orderPersistencePort3', targetHandle: 'right-t',
+      label: 'implements', ...ED, type: 'aboveLabel',
+      style: { stroke: GRAY, strokeWidth: 2 }, markerEnd: ARROW(GRAY),
+    },
+    {
+      id: 'jpaToDb3', source: 'jpaRepo3', sourceHandle: 'top-s',
+      target: 'postgreSQL3', targetHandle: 'bottom-t',
+      label: 'connects to', ...ED,
+      style: { stroke: GRAY, strokeWidth: 2 }, markerEnd: ARROW(GRAY),
+    },
+    // ── Violation: IntegrationTest in order-in-rest → orderService (initial only) ──
+    ...(reveal === 'initial' ? [{
+      id: 'integTestToSvc', source: 'integTestRest', sourceHandle: 'right-s',
+      target: 'orderService3', targetHandle: 'left-t',
+      label: 'needs Spring context', ...ED,
+      style: { stroke: '#E24B4A', strokeWidth: 2, strokeDasharray: '6 3' },
+      markerEnd: ARROW('#E24B4A'),
+    }] : []),
+    // ── Violation: OrderServiceIntTest edges (initial + step1) ──
+    ...(reveal === 'initial' || reveal === 'step1' ? [{
+      id: 'orderSvcIntTestToSvc', source: 'orderSvcIntTest', sourceHandle: 'top-s',
+      target: 'orderService3', targetHandle: 'bottom-t',
+      label: 'tests correct business logic flow', ...ED,
+      style: { stroke: '#E24B4A', strokeWidth: 2, strokeDasharray: '6 3' },
+      markerEnd: ARROW('#E24B4A'),
+    }] : []),
+    // ── IntegrationTest depends on order-in-rest (step1+) ──
+    ...(reveal === 'step1' || reveal === 'step2' || reveal === 'step3' ? [{
+      id: 'integTestDependsOnRest', source: 'integTestInModule', sourceHandle: 'left-s',
+      target: 'restController3', targetHandle: 'bottom-t',
+      label: 'tests', ...ED,
+      style: { stroke: GRAY, strokeWidth: 2 }, markerEnd: ARROW(GRAY),
+    }] : []),
+    // ── OrderServiceIntTest depends on order-core (step2+) ──
+    ...(reveal === 'step2' || reveal === 'step3' ? [{
+      id: 'orderSvcIntTestDependsOnCore', source: 'orderSvcIntTestInModule', sourceHandle: 'top-s',
+      target: 'orderService3', targetHandle: 'bottom-t',
+      label: 'tests', ...ED,
+      style: { stroke: GRAY, strokeWidth: 2 }, markerEnd: ARROW(GRAY),
+    }] : []),
+    // ── OrderServiceTest validates OrderService (step2+, highlighted in step3) ──
+    ...(reveal === 'step2' || reveal === 'step3' ? [{
+      id: 'validatesEdge', source: 'orderServiceTest', sourceHandle: 'bottom-s',
+      target: 'orderService3', targetHandle: 'top-t',
+      label: 'validates', ...ED,
+      style: { stroke: C.unit.border, strokeWidth: reveal === 'step3' ? 3 : 2 },
+      markerEnd: ARROW(C.unit.border),
+    }] : []),
+  ], [reveal])
+
+  return (
+    <ReactFlow nodes={nodes} edges={edges} nodeTypes={nodeTypes} edgeTypes={edgeTypes}
+      onNodesChange={() => {}} onEdgesChange={() => {}}
+      fitView fitViewOptions={{ padding: 0.13 }} onInit={setRfi}
+      nodesDraggable={false} nodesConnectable={false} elementsSelectable={false}
+      panOnDrag zoomOnScroll minZoom={0.2} maxZoom={2} className="bg-gray-900">
+      <Background color="#374151" gap={24} />
+      <Controls showInteractive={false} className="!bg-gray-800 !border-gray-700 !rounded-lg" />
+    </ReactFlow>
+  )
+}
+
 // ─── Main component ───────────────────────────────────────────────────────────
 
 export function CleanArchitectureGame() {
   const navigate = useNavigate()
-  const [level, setLevel] = useState<1 | 2>(1)
+  const [level, setLevel] = useState<1 | 2 | 3>(1)
   const [phase, setPhase] = useState<Phase>('quiz')
   const [canvasReveal, setCanvasReveal] = useState<CanvasReveal>('initial')
   const [answeredIds, setAnsweredIds] = useState<Set<string>>(new Set())
   const [wrongId, setWrongId] = useState<string | null>(null)
   const [step1Applied, setStep1Applied] = useState(false)
+  const [step2Applied, setStep2Applied] = useState(false)
   const [finished, setFinished] = useState(false)
 
-  const quizOptions = level === 1 ? L1_QUIZ : L2_QUIZ
-  const correctIds  = level === 1 ? L1_CORRECT : L2_CORRECT
+  const quizOptions = level === 1 ? L1_QUIZ : level === 2 ? L2_QUIZ : L3_QUIZ
+  const correctIds  = level === 1 ? L1_CORRECT : level === 2 ? L2_CORRECT : L3_CORRECT
 
-  function advanceLevel(next: 1 | 2) {
+  function advanceLevel(next: 1 | 2 | 3) {
     setLevel(next); setPhase('quiz'); setCanvasReveal('initial')
-    setAnsweredIds(new Set()); setWrongId(null); setStep1Applied(false)
+    setAnsweredIds(new Set()); setWrongId(null); setStep1Applied(false); setStep2Applied(false)
   }
 
   useEffect(() => {
@@ -525,16 +773,25 @@ export function CleanArchitectureGame() {
 
   function handleStep1() { setCanvasReveal('step1'); setStep1Applied(true) }
   function handleStep2() {
-    setCanvasReveal('step2')
+    if (level === 3) {
+      setCanvasReveal('step2'); setStep2Applied(true)
+    } else {
+      setCanvasReveal('step2')
+      confetti({ particleCount: 120, spread: 70, origin: { y: 0.6 } })
+      setTimeout(() => setPhase('complete'), 350)
+    }
+  }
+  function handleStep3() {
+    setCanvasReveal('step3')
     confetti({ particleCount: 120, spread: 70, origin: { y: 0.6 } })
     setTimeout(() => setPhase('complete'), 350)
   }
   function handleRestart() {
     setPhase('quiz'); setCanvasReveal('initial')
-    setAnsweredIds(new Set()); setWrongId(null); setStep1Applied(false)
+    setAnsweredIds(new Set()); setWrongId(null); setStep1Applied(false); setStep2Applied(false)
   }
 
-  const dots = [1, 2].map(n =>
+  const dots = [1, 2, 3].map(n =>
     n < level ? 'done' : n === level ? (phase === 'complete' ? 'done' : 'active') : 'future'
   )
 
@@ -549,12 +806,13 @@ export function CleanArchitectureGame() {
         </header>
         <div className="flex flex-1 overflow-hidden">
           <div className="flex-1 overflow-hidden relative">
-            <HexFlowCanvas2 reveal="step2" />
+            <HexFlowCanvas3 reveal="step3" />
           </div>
           <div className="flex flex-col h-full bg-gray-950 border-l border-gray-800 w-80 flex-shrink-0">
             <div className="flex items-center justify-between px-4 py-3 border-b border-gray-800 flex-shrink-0">
               <span className="text-base font-bold text-white tracking-wide">You built it.</span>
               <div className="flex gap-1.5">
+                <div className="w-2.5 h-2.5 rounded-full bg-[#5DCAA5]" />
                 <div className="w-2.5 h-2.5 rounded-full bg-[#5DCAA5]" />
                 <div className="w-2.5 h-2.5 rounded-full bg-[#5DCAA5]" />
               </div>
@@ -595,31 +853,54 @@ export function CleanArchitectureGame() {
 
   // ── Level-specific content ──
   const isL1 = level === 1
+  const isL2 = level === 2
 
-  const levelSubtitle = isL1 ? 'Extract the repository dependency' : 'Decouple the controller'
+  const levelSubtitle = isL1
+    ? 'Extract the repository dependency'
+    : isL2
+    ? 'Decouple the controller'
+    : 'Consolidate integration tests'
 
   const quizPreamble = isL1
     ? <><code style={{ color: C.service.color }}>OrderService</code> has a direct dependency on <code style={{ color: C.violation.color }}>OrderJpaRepository</code>. Look at the diagram — select every problem you spot.</>
-    : <><code style={{ color: C.violation.color }}>RestController</code> directly depends on <code style={{ color: C.service.color }}>OrderService</code>. Look at the diagram — select every problem you spot.</>
+    : isL2
+    ? <><code style={{ color: C.violation.color }}>RestController</code> directly depends on <code style={{ color: C.service.color }}>OrderService</code>. Look at the diagram — select every problem you spot.</>
+    : <>Two integration tests have crept into feature modules. Where your tests live determines what your modules depend on. Select every problem you spot.</>
 
-  const step1Title = isL1 ? 'Define an outbound port' : 'Define an inbound port'
+
+  const step1Title = isL1 ? 'Define an outbound port' : isL2 ? 'Define an inbound port' : 'Create order-integration-tests'
   const step1Body = isL1
     ? <p className="text-xs text-gray-400 leading-relaxed">
         Create <code style={{ color: C.iface.color }}>OrderPersistencePort</code> — an interface inside the core that describes what it needs from persistence. The core owns this contract; it knows nothing about JPA or SQL.
       </p>
-    : <p className="text-xs text-gray-400 leading-relaxed">
+    : isL2
+    ? <p className="text-xs text-gray-400 leading-relaxed">
         Create <code style={{ color: C.iface.color }}>PlaceOrderUseCase</code> — an interface inside order-core that describes what callers can trigger. The core owns this contract.{' '}
         <code style={{ color: C.adapter.color }}>RestController</code> now depends only on the interface, never on <code style={{ color: C.service.color }}>OrderService</code> directly.
       </p>
+    : <p className="text-xs text-gray-400 leading-relaxed">
+        Extract <code style={{ color: C.adapter.color }}>IntegrationTest</code> from <code style={{ color: C.adapter.color }}>order-in-rest</code> into a new <code style={{ color: '#5ba3e8' }}>order-integration-tests</code> module. It depends on all other modules — one home for integration tests, one shared context.
+      </p>
 
-  const step2Title = isL1 ? 'Implement from a separate module' : 'Lock down both ports'
+  const step2Title = isL1 ? 'Implement from a separate module' : isL2 ? 'Lock down both ports' : 'Move the second test — and add a unit test'
   const step2Body = isL1
     ? <p className="text-xs text-gray-400 leading-relaxed">
         Move <code style={{ color: C.adapter.color }}>OrderJpaRepository</code> into its own Gradle module that depends on core — not the other way around. It implements <code style={{ color: C.iface.color }}>OrderPersistencePort</code>. DB libs stay outside the core.
       </p>
-    : <p className="text-xs text-gray-400 leading-relaxed">
+    : isL2
+    ? <p className="text-xs text-gray-400 leading-relaxed">
         Add <code style={{ color: C.iface.color }}>OrderPersistencePort</code> on the outbound side too. Both adapters (<code style={{ color: C.adapter.color }}>RestController</code> and <code style={{ color: C.adapter.color }}>OrderJpaRepository</code>) now live outside the core in their own Gradle modules.
       </p>
+    : <p className="text-xs text-gray-400 leading-relaxed">
+        Extract <code style={{ color: C.adapter.color }}>OrderServiceIntegrationTest</code> from order-core into <code style={{ color: '#5ba3e8' }}>order-integration-tests</code> too. Replace it with an <code style={{ color: C.unit.border }}>OrderServiceTest</code> unit test — no database, no infrastructure. Fast builds, nothing to spin up.
+      </p>
+
+  const step3Title = 'Anchor the business logic'
+  const step3Body = (
+    <p className="text-xs text-gray-400 leading-relaxed">
+      <code style={{ color: C.unit.border }}>OrderServiceTest</code> calls <code style={{ color: C.service.color }}>OrderService</code> with a mocked <code style={{ color: C.iface.color }}>OrderPersistencePort</code> — no real database. Verifies business rules hold regardless of which adapter is wired at runtime.
+    </p>
+  )
 
   const completeMessage = isL1
     ? <span>
@@ -629,12 +910,18 @@ export function CleanArchitectureGame() {
         <code style={{ color: C.adapter.color }}>OrderJpaRepository</code> fulfils that contract from outside.
         Swap the database without touching a single line of business logic.
       </span>
-    : <span>
+    : isL2
+    ? <span>
         The web layer can no longer see <code style={{ color: C.service.color }}>OrderService</code>.{' '}
         <code style={{ color: C.adapter.color }}>RestController</code> calls{' '}
         <code style={{ color: C.iface.color }}>PlaceOrderUseCase</code> — an interface owned by the core.{' '}
         <code style={{ color: C.service.color }}>OrderService</code> implements that contract from inside.
         Swap the web framework without touching a single line of business logic.
+      </span>
+    : <span>
+        <code style={{ color: C.unit.border }}>OrderServiceTest</code> lives inside the core — no Spring context, no database.{' '}
+        Both integration tests live in <code style={{ color: '#5ba3e8' }}>order-integration-tests</code>: one module, one shared context, fast builds.
+        The architecture enforces its own boundaries.
       </span>
 
   return (
@@ -650,7 +937,7 @@ export function CleanArchitectureGame() {
 
         {/* ── Canvas ── */}
         <div className="flex-1 overflow-hidden relative">
-          {level === 1 ? <HexFlowCanvas reveal={canvasReveal} /> : <HexFlowCanvas2 reveal={canvasReveal} />}
+          {level === 1 ? <HexFlowCanvas reveal={canvasReveal} /> : level === 2 ? <HexFlowCanvas2 reveal={canvasReveal} /> : <HexFlowCanvas3 reveal={canvasReveal} />}
 
           {/* ── Floating legend ── */}
           <div className="absolute top-3 left-3 z-10 flex flex-col gap-2 p-3 bg-gray-950/90 backdrop-blur-sm border border-gray-800 rounded-xl pointer-events-none">
@@ -678,7 +965,7 @@ export function CleanArchitectureGame() {
           <div className="px-4 py-3 border-b border-gray-800 flex-shrink-0">
             <p className="text-[10px] font-mono text-gray-500 mb-1">{levelSubtitle}</p>
             <div className="flex items-center justify-between">
-              <span className="text-xl font-bold text-white">Level {level} of 2</span>
+              <span className="text-xl font-bold text-white">Level {level} of 3</span>
               <div className="flex gap-1.5 items-center">
                 {dots.map((d, i) => (
                   <div key={i} className={`rounded-full transition-colors ${
@@ -722,27 +1009,41 @@ export function CleanArchitectureGame() {
             {phase === 'solution' && (
               <>
                 <p className="text-sm text-gray-300 leading-relaxed">
-                  Here's how to fix it — <span className="text-white font-semibold">dependency inversion</span>.
+                  {level === 3
+                    ? <>Here's how to fix it — <span className="text-white font-semibold">extract and consolidate</span>.</>
+                    : <>Here's how to fix it — <span className="text-white font-semibold">dependency inversion</span>.</>
+                  }
                 </p>
                 <div className="rounded-lg border border-gray-700 bg-gray-900/60 p-3 flex flex-col gap-2">
                   <div className="text-[10px] uppercase tracking-widest text-[#AFA9EC] font-bold">Step 1</div>
                   <p className="text-xs text-white font-semibold leading-tight">{step1Title}</p>
                   {step1Body}
-                  {step1Applied
-                    ? <div className="text-xs text-[#5DCAA5] font-semibold mt-1">✓ Applied</div>
-                    : <button onClick={handleStep1} className="mt-1 w-full bg-[#1E1C3A] hover:bg-[#2a2850] border border-[#534AB7] text-[#AFA9EC] text-xs font-semibold px-3 py-2 rounded-lg transition-colors">
-                        Let's see it →
-                      </button>
-                  }
+                  {!step1Applied && (
+                    <button onClick={handleStep1} className="mt-1 w-full bg-[#1E1C3A] hover:bg-[#2a2850] border border-[#534AB7] text-[#AFA9EC] text-xs font-semibold px-3 py-2 rounded-lg transition-colors">
+                      Let's see it →
+                    </button>
+                  )}
                 </div>
                 <div className={`rounded-lg border p-3 flex flex-col gap-2 transition-opacity ${step1Applied ? 'border-gray-700 bg-gray-900/60 opacity-100' : 'border-gray-800 bg-gray-900/30 opacity-40 pointer-events-none'}`}>
                   <div className="text-[10px] uppercase tracking-widest text-[#AFA9EC] font-bold">Step 2</div>
                   <p className="text-xs text-white font-semibold leading-tight">{step2Title}</p>
                   {step2Body}
-                  <button onClick={handleStep2} className="mt-1 w-full bg-[#1E1C3A] hover:bg-[#2a2850] border border-[#534AB7] text-[#AFA9EC] text-xs font-semibold px-3 py-2 rounded-lg transition-colors">
-                    Let's see it →
-                  </button>
+                  {!(level === 3 && step2Applied) && (
+                    <button onClick={handleStep2} className="mt-1 w-full bg-[#1E1C3A] hover:bg-[#2a2850] border border-[#534AB7] text-[#AFA9EC] text-xs font-semibold px-3 py-2 rounded-lg transition-colors">
+                      Let's see it →
+                    </button>
+                  )}
                 </div>
+                {level === 3 && (
+                  <div className={`rounded-lg border p-3 flex flex-col gap-2 transition-opacity ${step2Applied ? 'border-gray-700 bg-gray-900/60 opacity-100' : 'border-gray-800 bg-gray-900/30 opacity-40 pointer-events-none'}`}>
+                    <div className="text-[10px] uppercase tracking-widest text-[#AFA9EC] font-bold">Step 3</div>
+                    <p className="text-xs text-white font-semibold leading-tight">{step3Title}</p>
+                    {step3Body}
+                    <button onClick={handleStep3} className="mt-1 w-full bg-[#1E1C3A] hover:bg-[#2a2850] border border-[#534AB7] text-[#AFA9EC] text-xs font-semibold px-3 py-2 rounded-lg transition-colors">
+                      Let's see it →
+                    </button>
+                  </div>
+                )}
               </>
             )}
 
@@ -751,9 +1052,9 @@ export function CleanArchitectureGame() {
                 <div className="px-3 py-3 rounded-lg bg-[#1A3D2B] border border-[#5DCAA5]/30 text-[#5DCAA5] text-xs leading-relaxed">
                   {completeMessage}
                 </div>
-                <button onClick={() => isL1 ? advanceLevel(2) : setFinished(true)}
+                <button onClick={() => isL1 ? advanceLevel(2) : isL2 ? advanceLevel(3) : setFinished(true)}
                   className="w-full bg-xavi hover:bg-[#7a2d72] text-white font-bold px-6 py-3 rounded-xl text-sm transition-colors">
-                  {isL1 ? 'Level 2: Decouple the controller →' : 'Finish →'}
+                  {isL1 ? 'Level 2: Decouple the controller →' : isL2 ? 'Level 3: Consolidate integration tests →' : 'Finish →'}
                 </button>
               </div>
             )}
