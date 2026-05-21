@@ -48,3 +48,5 @@ For architecture details, data flow, API contract, module types, generated outpu
 **Agentic AI Workflow** — 4-level RAG pipeline assembly game. Implementation reference (files, data model, extension guide): @docs/agentic-game.md. Full design spec: @docs/agentic-ai-challenge-spec.md. ReactFlow-specific patterns (fitView via ref, offset handles, position map inheritance, level transitions): @docs/reactflow-patterns.md
 
 **Architecture Challenge** — drag-to-connect Kotlin module graph game. Implementation reference: @docs/challenge.md
+
+**Clean Software Architecture (Ports & Adapters)** — quiz-then-reveal ReactFlow teaching game. Design decisions, visual language, canvas layering, level structure: @docs/ports-adapters-design.md

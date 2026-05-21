@@ -79,3 +79,21 @@ body {
   background: #374151;
   fill: #f3f4f6;
 }
+
+@keyframes slot-shake {
+  0%   { transform: translateX(0); }
+  25%  { transform: translateX(-4px); }
+  75%  { transform: translateX(4px); }
+  100% { transform: translateX(0); }
+}
+
+@keyframes slot-snap {
+  0%   { transform: scale(0.85); }
+  60%  { transform: scale(1.05); }
+  100% { transform: scale(1.0); }
+}
+
+@keyframes banner-slide-in {
+  from { transform: translateY(100%); opacity: 0; }
+  to   { transform: translateY(0); opacity: 1; }
+}
