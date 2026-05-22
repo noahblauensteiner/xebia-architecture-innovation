@@ -49,4 +49,4 @@ For architecture details, data flow, API contract, module types, generated outpu
 
 **Architecture Challenge** — drag-to-connect Kotlin module graph game. Implementation reference: @docs/challenge.md
 
-**Clean Software Architecture (Ports & Adapters)** — quiz-then-reveal ReactFlow teaching game. Design decisions, visual language, canvas layering, level structure: @docs/ports-adapters-design.md
+**Clean Software Architecture (Ports & Adapters)** — quiz-then-reveal ReactFlow teaching game. Design decisions, visual language, canvas layering, level structure: @docs/ports-adapters-design.md. Implementation decisions locked across all 3 levels (controlled mode fix, reveal state machine, quiz mechanic, L3 canvas specifics, custom AboveLabelEdge, what NOT to do): @docs/clean-arch-game-decisions.md
