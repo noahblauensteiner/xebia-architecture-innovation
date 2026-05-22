@@ -1,6 +1,5 @@
 import xebiaWhite from '../xebia_white.png'
 import kotlinConf from '../kotlinconf2026.png'
-import legoFigure from '../lego.png'
 
 interface Props {
   onStart: () => void
@@ -34,22 +33,16 @@ export function WelcomeScreen({ onStart, onChallenge, onAgentic, onKotlinConfCli
         </button>
       </header>
 
-      {/* Lego incentive row */}
-      <div className="relative flex items-center justify-center px-8 py-8 flex-shrink-0">
+      {/* Incentive row */}
+      <div className="flex items-center justify-center px-8 py-8 flex-shrink-0">
         <div className="flex flex-col text-center">
           <span style={{ fontSize: '2.8rem', fontWeight: 700, color: '#fff', lineHeight: 1.15 }}>
             Solve the challenge,
           </span>
-          <span style={{ fontSize: '2.8rem', fontWeight: 700, color: '#EF9F27', lineHeight: 1.15 }}>
-            take home LEGO.
+          <span style={{ fontSize: '2.8rem', fontWeight: 700, color: '#6B27BF', lineHeight: 1.15 }}>
+            Learn along the way.
           </span>
         </div>
-        <img
-          src={legoFigure}
-          alt="LEGO figure"
-          className="hidden sm:block absolute left-[65%]"
-          style={{ height: 200, width: 'auto', transform: 'rotate(6deg)' }}
-        />
       </div>
 
       {/* Split main */}
