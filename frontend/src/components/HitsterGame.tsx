@@ -59,13 +59,12 @@ export function HitsterGame({ onExit }: { onExit: () => void }) {
 
     fetchLikedSongs(token)
       .then(all => {
-        const playable = all.filter(t => t.preview_url)
-        if (playable.length < 4) {
-          setErrMsg('Need at least 4 liked songs with Spotify previews.')
+        if (all.length < 4) {
+          setErrMsg('Add at least 4 songs to your Spotify liked songs to play.')
           setPhase('error')
           return
         }
-        setTracks(playable)
+        setTracks(all)
         setPhase('start')
       })
       .catch(e => {
