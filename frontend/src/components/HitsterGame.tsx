@@ -1,73 +1,12 @@
 import { useState, useEffect, useRef, useCallback } from 'react'
 import { initiateAuth, handleCallback, getToken, clearAuth } from '../lib/spotifyAuth'
-import { fetchLikedSongs, fetchLyrics, lyricsSnippet, type SpotifyTrack } from '../lib/spotifyApi'
+import { fetchLikedSongs, type SpotifyTrack } from '../lib/spotifyApi'
+import {
+  buildRound, loadHistory, saveResult, personalBest,
+  type Round, type GameRecord,
+} from '../lib/hitsterUtils'
 
-type Mode = 'title' | 'artist' | 'lyrics'
 type Phase = 'setup' | 'loading' | 'start' | 'ready' | 'answered' | 'finished' | 'error'
-
-interface Round {
-  track: SpotifyTrack
-  mode: Mode
-  options: string[]
-  correct: string
-  snippet?: string
-}
-
-interface GameRecord {
-  score: number
-  total: number
-  ts: number
-}
-
-function loadHistory(): GameRecord[] {
-  try { return JSON.parse(localStorage.getItem('hitster_history') ?? '[]') as GameRecord[] }
-  catch { return [] }
-}
-
-function saveResult(score: number, total: number): GameRecord[] {
-  const updated = [{ score, total, ts: Date.now() }, ...loadHistory()].slice(0, 5)
-  localStorage.setItem('hitster_history', JSON.stringify(updated))
-  return updated
-}
-
-function personalBest(history: GameRecord[]): GameRecord | null {
-  if (!history.length) return null
-  return history.reduce((best, r) => r.score / r.total > best.score / best.total ? r : best)
-}
-
-function shuffle<T>(arr: T[]): T[] { return [...arr].sort(() => Math.random() - 0.5) }
-function pickN<T>(arr: T[], n: number): T[] { return shuffle(arr).slice(0, n) }
-
-async function buildRound(tracks: SpotifyTrack[], played: Set<string>): Promise<Round | null> {
-  const pool = tracks.filter(t => !played.has(t.id))
-  if (!pool.length) return null
-
-  const track = pool[Math.floor(Math.random() * pool.length)]
-  const others = tracks.filter(t => t.id !== track.id)
-  const modes: Mode[] = ['title', 'artist', 'lyrics']
-  let mode = modes[Math.floor(Math.random() * modes.length)]
-
-  let options: string[], correct: string, snippet: string | undefined
-
-  if (mode === 'lyrics') {
-    const raw = await fetchLyrics(track.artists[0].name, track.name)
-    if (!raw) mode = 'title'
-    else snippet = lyricsSnippet(raw)
-  }
-
-  if (mode === 'artist') {
-    correct = track.artists[0].name
-    const candidates = [...new Set(others.map(t => t.artists[0].name))].filter(a => a !== correct)
-    const wrongs = pickN(candidates, 3)
-    while (wrongs.length < 3) wrongs.push('Unknown Artist')
-    options = shuffle([...wrongs.slice(0, 3), correct])
-  } else {
-    correct = track.name
-    options = shuffle([...pickN(others, 3).map(t => t.name), correct])
-  }
-
-  return { track, mode, options, correct, snippet }
-}
 
 export function HitsterGame({ onExit }: { onExit: () => void }) {
   const [phase, setPhase] = useState<Phase>(() => {
