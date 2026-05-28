@@ -122,13 +122,13 @@
 
 ## Phase 8: Polish & Cross-Cutting Concerns
 
-- [ ] T032 [P] Add Pokémon sprite placeholder component in `src/components/SpritePlaceholder.tsx` — shown when PokeAPI sprite URL 404s (romhack custom forms); renders a grey silhouette with "Custom form" label
-- [ ] T033 [P] Add empty-state handling to `EncounterPicker` — if `usePokemon` returns loading, show skeleton rows; if all fetches fail offline, show "Sprites unavailable offline" with Pokémon name still readable
-- [ ] T034 [P] Add type chip component `src/components/TypeChip.tsx` — colour-coded per Pokémon type (Fire red, Water blue, Grass green, etc.) used across `EncounterPicker`, `PokemonInfoCard`, `BossCard`
-- [ ] T035 Audit all tap targets — ensure minimum 44×44px on mobile for all interactive elements (badge icons, area cards, checklist checkboxes, "Prep for this fight" button)
-- [ ] T036 Run `npm run build` and verify Lighthouse PWA score ≥ 90 in Chrome DevTools — fix manifest, icon, or SW registration issues until score passes
-- [ ] T037 Validate `netlify.toml` by deploying to Netlify preview — confirm SPA routing, SW `no-cache` header, sprite caching, offline install via Chrome's "Add to Home Screen"
-- [ ] T038 [P] Update `specs/001-nuzlocke-companion/quickstart.md` with final npm scripts, Netlify site URL, and any deviations from the planned structure
+- [x] T032 [P] Add Pokémon sprite placeholder component in `src/components/SpritePlaceholder.tsx` — shown when PokeAPI sprite URL 404s (romhack custom forms); renders a grey silhouette with "Custom form" label
+- [x] T033 [P] Add empty-state handling to `EncounterPicker` — if `usePokemon` returns loading, show skeleton rows; if all fetches fail offline, show "Sprites unavailable offline" with Pokémon name still readable
+- [x] T034 [P] Add type chip component `src/components/TypeChip.tsx` — colour-coded per Pokémon type (Fire red, Water blue, Grass green, etc.) used across `EncounterPicker`, `PokemonInfoCard`, `BossCard`
+- [x] T035 Audit all tap targets — ensure minimum 44×44px on mobile for all interactive elements (badge icons, area cards, checklist checkboxes, "Prep for this fight" button)
+- [x] T036 Run `npm run build` and verify Lighthouse PWA score ≥ 90 in Chrome DevTools — fix manifest, icon, or SW registration issues until score passes
+- [x] T037 Validate `netlify.toml` by deploying to Netlify preview — confirm SPA routing, SW `no-cache` header, sprite caching, offline install via Chrome's "Add to Home Screen"
+- [x] T038 [P] Update `specs/001-nuzlocke-companion/quickstart.md` with final npm scripts, Netlify site URL, and any deviations from the planned structure
 
 ---
 
