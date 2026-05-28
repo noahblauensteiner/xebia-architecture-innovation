@@ -8,12 +8,20 @@ import {
 
 type Phase = 'setup' | 'loading' | 'start' | 'ready' | 'answered' | 'finished' | 'error'
 
+const ENV_CLIENT_ID = import.meta.env.VITE_SPOTIFY_CLIENT_ID as string | undefined
+
 export function HitsterGame({ onExit }: { onExit: () => void }) {
   const [phase, setPhase] = useState<Phase>(() => {
     if (new URLSearchParams(window.location.search).has('code')) return 'loading'
-    return getToken() ? 'loading' : 'setup'
+    if (getToken()) return 'loading'
+    // If a client ID is baked in via env var, skip the setup screen
+    if (ENV_CLIENT_ID) {
+      localStorage.setItem('hitster_cid', ENV_CLIENT_ID)
+      return 'loading'
+    }
+    return 'setup'
   })
-  const [clientId, setClientId] = useState(() => localStorage.getItem('hitster_cid') ?? '')
+  const [clientId, setClientId] = useState(() => localStorage.getItem('hitster_cid') ?? ENV_CLIENT_ID ?? '')
   const [errMsg, setErrMsg] = useState('')
   const [tracks, setTracks] = useState<SpotifyTrack[]>([])
   const [totalRounds, setTotalRounds] = useState(10)
@@ -39,11 +47,15 @@ export function HitsterGame({ onExit }: { onExit: () => void }) {
     }
   }, [])
 
-  // Load liked songs
+  // Load liked songs (or initiate auth if no token yet)
   useEffect(() => {
     if (phase !== 'loading') return
     const token = getToken()
-    if (!token) { clearAuth(); setPhase('setup'); return }
+    if (!token) {
+      const cid = localStorage.getItem('hitster_cid')
+      if (cid) { initiateAuth(cid); return }  // auto-auth when env var present
+      clearAuth(); setPhase('setup'); return
+    }
 
     fetchLikedSongs(token)
       .then(all => {
@@ -57,8 +69,12 @@ export function HitsterGame({ onExit }: { onExit: () => void }) {
         setPhase('start')
       })
       .catch(e => {
-        if (String(e).includes('401')) { clearAuth(); setPhase('setup') }
-        else { setErrMsg(String(e)); setPhase('error') }
+        if (String(e).includes('401')) {
+          clearAuth()
+          const cid = localStorage.getItem('hitster_cid')
+          if (cid) { initiateAuth(cid); return }
+          setPhase('setup')
+        } else { setErrMsg(String(e)); setPhase('error') }
       })
   }, [phase])
 
