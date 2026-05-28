@@ -46,7 +46,8 @@ export async function buildRound(tracks: SpotifyTrack[], played: Set<string>): P
 
   const track = pool[Math.floor(Math.random() * pool.length)]
   const others = tracks.filter(t => t.id !== track.id)
-  const modes: Mode[] = ['title', 'artist', 'lyrics']
+  // Tracks without a preview can only use lyrics mode (no audio to play)
+  const modes: Mode[] = track.preview_url ? ['title', 'artist', 'lyrics'] : ['lyrics']
   let mode = modes[Math.floor(Math.random() * modes.length)]
 
   let options: string[], correct: string, snippet: string | undefined
