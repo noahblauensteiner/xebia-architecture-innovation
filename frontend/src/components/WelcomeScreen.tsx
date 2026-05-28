@@ -5,10 +5,11 @@ interface Props {
   onStart: () => void
   onChallenge: () => void
   onAgentic: () => void
+  onHitster: () => void
   onKotlinConfClick?: () => void
 }
 
-export function WelcomeScreen({ onStart, onChallenge, onAgentic, onKotlinConfClick }: Props) {
+export function WelcomeScreen({ onStart, onChallenge, onAgentic, onHitster, onKotlinConfClick }: Props) {
   return (
     <div className="fixed inset-0 z-50 bg-[#0d0d12] flex flex-col">
 
@@ -130,13 +131,20 @@ export function WelcomeScreen({ onStart, onChallenge, onAgentic, onKotlinConfCli
 
       </div>
 
-      {/* Secondary draw link */}
-      <div className="flex justify-center pb-4 flex-shrink-0">
+      {/* Secondary links */}
+      <div className="flex items-center justify-center gap-6 pb-4 flex-shrink-0">
         <button
           onClick={onStart}
           className="text-gray-600 hover:text-gray-400 transition-colors text-[0.875rem]"
         >
           or <span className="text-[#6B27BF] font-semibold">draw your own architecture</span>
+        </button>
+        <span className="text-gray-800 text-xs">·</span>
+        <button
+          onClick={onHitster}
+          className="text-gray-600 hover:text-gray-400 transition-colors text-[0.875rem]"
+        >
+          or <span className="text-[#6B27BF] font-semibold">🎵 play Hitster</span>
         </button>
       </div>
 
