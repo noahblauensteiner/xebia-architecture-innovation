@@ -1,0 +1,93 @@
+[
+  {
+    "id": "tm-rock-tomb",
+    "name": "TM Rock Tomb",
+    "segmentId": "badge-0",
+    "tag": "TM",
+    "locationDescription": "Reward for defeating Brock"
+  },
+  {
+    "id": "tm-return",
+    "name": "TM Return",
+    "segmentId": "badge-0",
+    "tag": "TM",
+    "locationDescription": "Route 1, hidden item in tall grass near south entrance"
+  },
+  {
+    "id": "moon-stone",
+    "name": "Moon Stone",
+    "segmentId": "badge-0",
+    "tag": "evolution-item",
+    "locationDescription": "Mt. Moon, hidden item on B2F"
+  },
+  {
+    "id": "old-amber",
+    "name": "Old Amber",
+    "segmentId": "badge-0",
+    "tag": "key-item",
+    "locationDescription": "Given by scientist in Pewter Museum of Science"
+  },
+  {
+    "id": "oran-berry",
+    "name": "Oran Berry",
+    "segmentId": "badge-0",
+    "tag": "pickup",
+    "locationDescription": "Route 1, pick up from item ball"
+  },
+  {
+    "id": "cheri-berry",
+    "name": "Cheri Berry",
+    "segmentId": "badge-0",
+    "tag": "pickup",
+    "locationDescription": "Route 1, item ball near ledge"
+  },
+  {
+    "id": "potion",
+    "name": "Potion",
+    "segmentId": "badge-0",
+    "tag": "pickup",
+    "locationDescription": "Route 1, item ball near entrance"
+  },
+  {
+    "id": "super-potion",
+    "name": "Super Potion",
+    "segmentId": "badge-0",
+    "tag": "pickup",
+    "locationDescription": "Mt. Moon, item ball on B1F"
+  },
+  {
+    "id": "escape-rope",
+    "name": "Escape Rope",
+    "segmentId": "badge-0",
+    "tag": "pickup",
+    "locationDescription": "Mt. Moon, item ball on B2F"
+  },
+  {
+    "id": "tm-thief",
+    "name": "TM Thief",
+    "segmentId": "badge-0",
+    "tag": "TM",
+    "locationDescription": "Team Rocket Grunt drops after Mt. Moon fight"
+  },
+  {
+    "id": "great-ball",
+    "name": "Great Ball",
+    "segmentId": "badge-0",
+    "tag": "pickup",
+    "locationDescription": "Route 3, item ball north of trainer row"
+  },
+  {
+    "id": "hp-up",
+    "name": "HP Up",
+    "segmentId": "badge-0",
+    "tag": "held-item",
+    "locationDescription": "Mt. Moon, item ball hidden on B1F east side"
+  },
+  {
+    "id": "everstone",
+    "name": "Everstone",
+    "segmentId": "badge-0",
+    "tag": "held-item",
+    "locationDescription": "Route 4, hidden item near Cerulean City entrance"
+  }
+]

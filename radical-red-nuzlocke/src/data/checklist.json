@@ -1,0 +1,34 @@
+[
+  {
+    "id": "rival-route-22",
+    "name": "Rival — Route 22 (Pre-Brock)",
+    "segmentId": "badge-0",
+    "group": "story-critical"
+  },
+  {
+    "id": "brock",
+    "name": "Brock",
+    "segmentId": "badge-0",
+    "group": "story-critical",
+    "bossCardId": "brock"
+  },
+  {
+    "id": "mt-moon-rocket",
+    "name": "Team Rocket — Mt. Moon",
+    "segmentId": "badge-0",
+    "group": "story-critical"
+  },
+  {
+    "id": "rival-route-24",
+    "name": "Rival — Route 24 (Pre-Misty)",
+    "segmentId": "badge-0",
+    "group": "story-critical"
+  },
+  {
+    "id": "misty",
+    "name": "Misty",
+    "segmentId": "badge-0",
+    "group": "story-critical",
+    "bossCardId": "misty"
+  }
+]

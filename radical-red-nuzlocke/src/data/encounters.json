@@ -1,0 +1,32 @@
+[
+  {
+    "id": "route-1",
+    "name": "Route 1",
+    "segmentId": "badge-0",
+    "encounters": [16, 19]
+  },
+  {
+    "id": "viridian-forest",
+    "name": "Viridian Forest",
+    "segmentId": "badge-0",
+    "encounters": [10, 13, 25, 48, 50]
+  },
+  {
+    "id": "route-3",
+    "name": "Route 3",
+    "segmentId": "badge-0",
+    "encounters": [21, 39, 27, 23]
+  },
+  {
+    "id": "mt-moon",
+    "name": "Mt. Moon",
+    "segmentId": "badge-0",
+    "encounters": [41, 35, 46, 74]
+  },
+  {
+    "id": "route-4",
+    "name": "Route 4",
+    "segmentId": "badge-0",
+    "encounters": [27, 23, 54, 58]
+  }
+]

@@ -1,0 +1,23 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-brand: #CC0000;
+    --color-surface: #121212;
+    --color-surface2: #1e1e1e;
+    --color-on-surface: #f0f0f0;
+    --color-muted: #6b7280;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    @apply bg-surface text-on-surface;
+    min-height: 100dvh;
+    -webkit-tap-highlight-color: transparent;
+  }
+}

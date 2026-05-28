@@ -1,0 +1,32 @@
+[
+  {
+    "id": "brock",
+    "name": "Brock",
+    "title": "Pewter City Gym Leader",
+    "segmentId": "badge-0",
+    "levelCap": 16,
+    "teamSize": 3,
+    "types": ["rock", "ground"],
+    "isCriticalStory": true,
+    "team": [
+      { "pokemonId": 74, "name": "Geodude", "level": 12, "types": ["rock", "ground"] },
+      { "pokemonId": 75, "name": "Graveler", "level": 14, "types": ["rock", "ground"] },
+      { "pokemonId": 76, "name": "Golem", "level": 16, "types": ["rock", "ground"] }
+    ]
+  },
+  {
+    "id": "misty",
+    "name": "Misty",
+    "title": "Cerulean City Gym Leader",
+    "segmentId": "badge-0",
+    "levelCap": 28,
+    "teamSize": 3,
+    "types": ["water"],
+    "isCriticalStory": true,
+    "team": [
+      { "pokemonId": 120, "name": "Staryu", "level": 21, "types": ["water"] },
+      { "pokemonId": 121, "name": "Starmie", "level": 24, "types": ["water", "psychic"] },
+      { "pokemonId": 54, "name": "Psyduck", "level": 28, "types": ["water"] }
+    ]
+  }
+]

@@ -1,0 +1,18 @@
+[
+  {
+    "id": "badge-0",
+    "name": "Pre-Brock",
+    "badgeRange": [0, 1],
+    "levelCap": 16,
+    "areaIds": ["route-1", "viridian-forest", "route-3", "mt-moon", "route-4"],
+    "bossIds": ["brock", "misty"]
+  },
+  {
+    "id": "badge-1",
+    "name": "Pre-Misty",
+    "badgeRange": [1, 2],
+    "levelCap": 28,
+    "areaIds": ["route-3", "mt-moon", "route-4"],
+    "bossIds": ["misty"]
+  }
+]

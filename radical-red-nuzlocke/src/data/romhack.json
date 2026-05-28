@@ -1,0 +1,155 @@
+[
+  {
+    "pokemonId": 16,
+    "abilitySlot1": "Keen Eye",
+    "abilitySlot2": "Tangled Feet",
+    "hiddenAbility": "Big Pecks",
+    "role": "utility",
+    "strategyTip": "Pidgey evolves early and Pidgeot gets decent Speed. Use as a pivot or HM user early on. Sand Attack can be useful for reducing accuracy.",
+    "noChanges": true
+  },
+  {
+    "pokemonId": 19,
+    "abilitySlot1": "Run Away",
+    "abilitySlot2": "Guts",
+    "hiddenAbility": "Hustle",
+    "role": "sweeper",
+    "strategyTip": "Rattata has Guts as a secondary ability — pair with Flame Orb later for a dangerous attacker. Hustle Alolan Rattata is even better in early game.",
+    "noChanges": true
+  },
+  {
+    "pokemonId": 10,
+    "abilitySlot1": "Shield Dust",
+    "abilitySlot2": "Run Away",
+    "hiddenAbility": "Friend Guard",
+    "role": "utility",
+    "strategyTip": "Caterpie evolves quickly into Butterfree which can be a Sleep Powder + Compound Eyes sweeper support. Priority pick in Viridian Forest.",
+    "noChanges": true
+  },
+  {
+    "pokemonId": 13,
+    "abilitySlot1": "Shield Dust",
+    "abilitySlot2": "Run Away",
+    "hiddenAbility": "Adaptability",
+    "statDeltas": { "atk": 15 },
+    "noteableChanges": ["Beedrill gains Adaptability as hidden ability in final form"],
+    "role": "sweeper",
+    "strategyTip": "Weedle leads to Beedrill which has Adaptability in Radical Red, making its STAB moves hit very hard. Strong nuzlocke pick."
+  },
+  {
+    "pokemonId": 25,
+    "abilitySlot1": "Static",
+    "abilitySlot2": "Lightning Rod",
+    "hiddenAbility": "Natural Cure",
+    "statDeltas": { "spe": 10, "spa": 10 },
+    "noteableChanges": ["Raichu gets Natural Cure as hidden ability", "Base speed and Sp. Atk slightly improved"],
+    "role": "sweeper",
+    "strategyTip": "Pikachu is a great Viridian Forest pick. Keep it as Pikachu with Light Ball for doubled stats, or evolve for bulk. Hits Misty hard."
+  },
+  {
+    "pokemonId": 48,
+    "abilitySlot1": "Compound Eyes",
+    "abilitySlot2": "Tinted Lens",
+    "hiddenAbility": "Run Away",
+    "role": "support",
+    "strategyTip": "Venonat evolves into Venomoth which gets Quiver Dance and Sleep Powder. Excellent setup sweeper — high priority catch."
+  },
+  {
+    "pokemonId": 50,
+    "abilitySlot1": "Sand Veil",
+    "abilitySlot2": "Arena Trap",
+    "hiddenAbility": "Sand Force",
+    "role": "pivot",
+    "strategyTip": "Diglett has Arena Trap for trapping. Dugtrio gains solid Speed and Attack. Useful against Electric and Poison types. Good for Misty with Ground immunity from Water moves? Not effective but soaks hits."
+  },
+  {
+    "pokemonId": 21,
+    "abilitySlot1": "Keen Eye",
+    "abilitySlot2": "Sniper",
+    "hiddenAbility": "Moxie",
+    "role": "sweeper",
+    "strategyTip": "Spearow gets Moxie as hidden ability. Fearow with Drill Run and Moxie is a solid physical sweeper mid-game. Great Route 3 catch."
+  },
+  {
+    "pokemonId": 39,
+    "abilitySlot1": "Cute Charm",
+    "abilitySlot2": "Competitive",
+    "hiddenAbility": "Friend Guard",
+    "statDeltas": { "spa": 20 },
+    "noteableChanges": ["Wigglytuff gains Competitive ability", "Special Attack boosted significantly"],
+    "role": "mixed",
+    "strategyTip": "Jigglypuff evolves into Wigglytuff with boosted Sp. Atk and Competitive. Can use Hyper Voice as Normal-type nuke. Solid bulky attacker."
+  },
+  {
+    "pokemonId": 27,
+    "abilitySlot1": "Sand Veil",
+    "abilitySlot2": "Sand Rush",
+    "hiddenAbility": "Sand Force",
+    "role": "sweeper",
+    "strategyTip": "Sandshrew with Sand Rush doubles Speed in a sandstorm. Sandslash gets excellent physical coverage. Strong Rock/Ground attacker for Misty."
+  },
+  {
+    "pokemonId": 23,
+    "abilitySlot1": "Intimidate",
+    "abilitySlot2": "Shed Skin",
+    "hiddenAbility": "Unnerve",
+    "role": "pivot",
+    "strategyTip": "Ekans/Arbok got major buffs in Radical Red — higher stats and better movepool. Intimidate makes it a great pivot. Coil + powerful moves."
+  },
+  {
+    "pokemonId": 41,
+    "abilitySlot1": "Inner Focus",
+    "abilitySlot2": "Infiltrator",
+    "hiddenAbility": "Telepathy",
+    "role": "utility",
+    "strategyTip": "Zubat is common in Mt. Moon. Crobat evolves with high friendship — fast and hits hard with Infiltrator bypassing screens. Good pivot."
+  },
+  {
+    "pokemonId": 35,
+    "abilitySlot1": "Cute Charm",
+    "abilitySlot2": "Magic Guard",
+    "hiddenAbility": "Friend Guard",
+    "role": "wall",
+    "strategyTip": "Clefairy with Magic Guard avoids chip damage from hazards/weather. Clefable is a reliable wall/utility mon. Great nuzlocke pick for longevity."
+  },
+  {
+    "pokemonId": 46,
+    "abilitySlot1": "Effect Spore",
+    "abilitySlot2": "Dry Skin",
+    "hiddenAbility": "Damp",
+    "statDeltas": { "atk": 10, "def": 10 },
+    "noteableChanges": ["Parasect gains boosted Attack and Defense", "Dry Skin gives effective immunity to Water"],
+    "role": "wall",
+    "strategyTip": "Parasect with Dry Skin is immune to Water moves — excellent Misty counter. Effect Spore can spread status. Good defensive pick from Mt. Moon."
+  },
+  {
+    "pokemonId": 74,
+    "abilitySlot1": "Rock Head",
+    "abilitySlot2": "Sturdy",
+    "hiddenAbility": "Sand Veil",
+    "statDeltas": { "def": 10, "atk": 10 },
+    "noteableChanges": ["Golem gains higher Defense and Attack", "Rock Head prevents recoil from Rock moves"],
+    "role": "wall",
+    "strategyTip": "Geodude line is bulky Rock/Ground — great for Misty. Rock Head Golem can use Rock Blast without recoil. Strong wall and physical attacker."
+  },
+  {
+    "pokemonId": 54,
+    "abilitySlot1": "Damp",
+    "abilitySlot2": "Cloud Nine",
+    "hiddenAbility": "Swift Swim",
+    "statDeltas": { "spa": 15 },
+    "noteableChanges": ["Golduck gets Swift Swim as hidden ability", "Sp. Atk moderately increased"],
+    "role": "sweeper",
+    "strategyTip": "Psyduck evolves into Golduck — a solid Water-type with Swift Swim. Gets Zen Headbutt and Psychic for coverage. Great route 4 pick."
+  },
+  {
+    "pokemonId": 58,
+    "abilitySlot1": "Intimidate",
+    "abilitySlot2": "Flash Fire",
+    "hiddenAbility": "Justified",
+    "statDeltas": { "atk": 10, "spe": 10 },
+    "noteableChanges": ["Arcanine's stats slightly boosted", "Justified triggers when hit by Dark moves"],
+    "role": "sweeper",
+    "strategyTip": "Growlithe needs a Fire Stone to evolve to Arcanine. Incredibly powerful physical Fire-type. Flash Fire absorbs Fire moves. Top-tier catch on Route 4."
+  }
+]
