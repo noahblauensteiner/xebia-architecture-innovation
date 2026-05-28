@@ -7,6 +7,7 @@ import { ChallengeScreen } from './components/ChallengeScreen'
 import { AgenticGame } from './components/AgenticGame'
 import { DesignScreen } from './components/DesignScreen'
 import { CleanArchitectureGame } from './components/CleanArchitectureGame'
+import { HitsterGame } from './components/HitsterGame'
 
 function Home() {
   const navigate = useNavigate()
@@ -16,6 +17,7 @@ function Home() {
       onStart={() => navigate('/design')}
       onChallenge={() => navigate(useNewArch ? '/architecture' : '/hexagonal')}
       onAgentic={() => navigate('/agentic')}
+      onHitster={() => navigate('/hitster')}
       onKotlinConfClick={() => setUseNewArch(v => !v)}
     />
   )
@@ -30,6 +32,7 @@ export default function App() {
       <Route path="/hexagonal" element={<ChallengeScreen onExit={() => navigate('/')} />} />
       <Route path="/agentic" element={<AgenticGame onExit={() => navigate('/')} onDrawOwn={() => navigate('/design')} />} />
       <Route path="/design" element={<DesignScreen />} />
+      <Route path="/hitster" element={<HitsterGame onExit={() => navigate('/')} />} />
     </Routes>
   )
 }
