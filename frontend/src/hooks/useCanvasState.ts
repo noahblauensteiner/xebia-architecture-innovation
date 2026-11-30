@@ -29,7 +29,7 @@ function computeLayout(nodes: Node[], edges: Edge[]): Map<string, { x: number; y
   if (!center) {
     const inDeg = new Map<string, number>(nodes.map(n => [n.id, 0]))
     edges.forEach(e => inDeg.set(e.target, (inDeg.get(e.target) ?? 0) + 1))
-    center = nodes.reduce((a, b) => (inDeg.get(a.id) ?? 0) >= (inDeg.get(b.id) ?? 0) ? a : b)
+    center = nodes.reduce((a, b) => (inDeg.get(a.id) ?? 0) >= (inDeg.get(b.id) ?? 0) ? a : b, nodes[0])
   }
 
   // BFS outward from center with type-aware column assignment
