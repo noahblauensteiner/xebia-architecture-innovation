@@ -66,10 +66,11 @@ function ModuleDetail({ node, onRename }: { node: Node; onRename: Props['onRenam
 
       {/* Module name */}
       <div className="flex flex-col gap-1">
-        <label className="text-[10px] uppercase tracking-widest text-gray-500">Module Name</label>
+        <label htmlFor={`module-name-${node.id}`} className="text-[10px] uppercase tracking-widest text-gray-500">Module Name</label>
         <div className="relative">
           <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 font-mono text-sm select-none">:</span>
           <input
+            id={`module-name-${node.id}`}
             className="bg-gray-800 border border-gray-700 focus:border-gray-500 text-gray-400 text-[11px] font-mono rounded-lg pl-5 pr-3 py-2 outline-none transition-colors w-full"
             value={labelDraft}
             onChange={(e) => setLabelDraft(e.target.value)}
@@ -82,8 +83,9 @@ function ModuleDetail({ node, onRename }: { node: Node; onRename: Props['onRenam
 
       {/* Display name */}
       <div className="flex flex-col gap-1">
-        <label className="text-[10px] uppercase tracking-widest text-gray-500">Display Name</label>
+        <label htmlFor={`display-name-${node.id}`} className="text-[10px] uppercase tracking-widest text-gray-500">Display Name</label>
         <input
+          id={`display-name-${node.id}`}
           className={`${inputCls} text-sm font-semibold`}
           value={displayDraft}
           onChange={(e) => setDisplayDraft(e.target.value)}
@@ -94,8 +96,9 @@ function ModuleDetail({ node, onRename }: { node: Node; onRename: Props['onRenam
 
       {/* Description */}
       <div className="flex flex-col gap-1">
-        <label className="text-[10px] uppercase tracking-widest text-gray-500">Description</label>
+        <label htmlFor={`description-${node.id}`} className="text-[10px] uppercase tracking-widest text-gray-500">Description</label>
         <textarea
+          id={`description-${node.id}`}
           rows={3}
           placeholder="What does this module do?"
           className={`${inputCls} text-xs text-gray-300 resize-none`}
