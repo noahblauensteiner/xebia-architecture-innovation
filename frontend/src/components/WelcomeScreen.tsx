@@ -50,9 +50,10 @@ export function WelcomeScreen({ onStart, onChallenge, onAgentic, onHitster, onKo
       <div className="flex flex-1 overflow-hidden">
 
         {/* Left: Agentic AI Workflow */}
-        <div
+        <button
+          type="button"
           onClick={onAgentic}
-          className="flex-1 flex flex-col items-center justify-center gap-10 px-16 py-12 cursor-pointer hover:bg-white/[0.02] transition-colors"
+          className="flex-1 flex flex-col items-center justify-center gap-10 px-16 py-12 cursor-pointer hover:bg-white/[0.02] transition-colors bg-transparent border-0 appearance-none text-inherit font-inherit"
         >
           {/* RAG pipeline icon */}
           <svg width="140" height="98" viewBox="0 0 80 56" fill="none" aria-hidden className="hidden lg:block">
@@ -75,13 +76,10 @@ export function WelcomeScreen({ onStart, onChallenge, onAgentic, onHitster, onKo
             </p>
           </div>
 
-          <button
-            onClick={(e) => { e.stopPropagation(); onAgentic() }}
-            className="bg-[#6B27BF] hover:bg-[#5a20a0] text-white text-sm font-bold px-8 py-3 rounded-xl transition-colors"
-          >
+          <span className="bg-[#6B27BF] hover:bg-[#5a20a0] text-white text-sm font-bold px-8 py-3 rounded-xl transition-colors">
             Accept challenge
-          </button>
-        </div>
+          </span>
+        </button>
 
         {/* Divider */}
         <div className="relative w-px bg-white/[0.07] flex-shrink-0">
@@ -91,9 +89,10 @@ export function WelcomeScreen({ onStart, onChallenge, onAgentic, onHitster, onKo
         </div>
 
         {/* Right: Challenge */}
-        <div
+        <button
+          type="button"
           onClick={onChallenge}
-          className="flex-1 flex flex-col items-center justify-center gap-10 px-8 lg:px-16 py-12 cursor-pointer hover:bg-white/[0.02] transition-colors overflow-hidden"
+          className="flex-1 flex flex-col items-center justify-center gap-10 px-8 lg:px-16 py-12 cursor-pointer hover:bg-white/[0.02] transition-colors overflow-hidden bg-transparent border-0 appearance-none text-inherit font-inherit"
         >
           <svg width="80" height="92" viewBox="0 0 80 92" fill="none" aria-hidden className="hidden lg:block">
             <polygon
@@ -121,13 +120,10 @@ export function WelcomeScreen({ onStart, onChallenge, onAgentic, onHitster, onKo
             </p>
           </div>
 
-          <button
-            onClick={(e) => { e.stopPropagation(); onChallenge() }}
-            className="bg-[#6B27BF] hover:bg-[#5a20a0] text-white text-sm font-bold px-8 py-3 rounded-xl transition-colors"
-          >
+          <span className="bg-[#6B27BF] hover:bg-[#5a20a0] text-white text-sm font-bold px-8 py-3 rounded-xl transition-colors">
             Accept challenge
-          </button>
-        </div>
+          </span>
+        </button>
 
       </div>
 
