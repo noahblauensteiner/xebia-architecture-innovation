@@ -113,6 +113,17 @@ export function DesignScreen() {
     window.addEventListener('mouseup', onUp)
   }
 
+  const onSplitterKeyDown = (e: React.KeyboardEvent) => {
+    const step = 0.02
+    if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+      e.preventDefault()
+      setSplitRatio((r) => Math.max(0.2, Math.min(0.8, r - step)))
+    } else if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+      e.preventDefault()
+      setSplitRatio((r) => Math.max(0.2, Math.min(0.8, r + step)))
+    }
+  }
+
   const activeCanvasState = activeCanvas === 'a' ? canvasA : canvasB
   const selectedNode =
     canvasA.nodes.find((n) => n.selected) ?? canvasB.nodes.find((n) => n.selected) ?? null
@@ -155,8 +166,15 @@ export function DesignScreen() {
           {isSplit && (
             <>
               <div
-                className="h-1 bg-gray-700 hover:bg-xavi cursor-row-resize flex-shrink-0 transition-colors"
+                role="separator"
+                aria-orientation="horizontal"
+                aria-valuenow={Math.round(splitRatio * 100)}
+                aria-valuemin={20}
+                aria-valuemax={80}
+                tabIndex={0}
+                className="h-1 bg-gray-700 hover:bg-xavi cursor-row-resize flex-shrink-0 transition-colors focus:outline-none focus:ring-1 focus:ring-xavi"
                 onMouseDown={onSplitterMouseDown}
+                onKeyDown={onSplitterKeyDown}
               />
               <div className="flex-1 min-h-0">
                 <CanvasPane
