@@ -74,7 +74,6 @@ export function ModuleNodeComponent({ id, data, selected }: NodeProps) {
       {/* Module name — above icon */}
       {editing === 'label' ? (
         <input
-          autoFocus
           className={`${inputBase} border-gray-600 text-[10px] font-mono text-gray-400 mb-1`}
           value={draft}
           onChange={(e) => setDraft(e.target.value)}
@@ -96,7 +95,6 @@ export function ModuleNodeComponent({ id, data, selected }: NodeProps) {
       {/* Display name */}
       {editing === 'displayName' ? (
         <input
-          autoFocus
           className={`${inputBase} border-gray-400 text-sm font-semibold text-gray-100`}
           value={draft}
           onChange={(e) => setDraft(e.target.value)}
@@ -116,7 +114,6 @@ export function ModuleNodeComponent({ id, data, selected }: NodeProps) {
       {/* Description */}
       {editing === 'description' ? (
         <input
-          autoFocus
           className={`${inputBase} border-gray-600 text-[10px] text-gray-400 mt-1 italic`}
           value={draft}
           onChange={(e) => setDraft(e.target.value)}
