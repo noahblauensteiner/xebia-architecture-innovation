@@ -154,7 +154,12 @@ export function HitsterGame({ onExit }: { onExit: () => void }) {
 
   const login = async () => {
     const id = clientId.trim()
-    if (!id || !CLIENT_ID_PATTERN.test(id)) return
+    if (!id) return
+    if (!CLIENT_ID_PATTERN.test(id)) {
+      setErrMsg('That does not look like a valid Spotify Client ID (letters and digits only).')
+      setPhase('error')
+      return
+    }
     localStorage.setItem('hitster_cid', id)
     await initiateAuth(id)
   }
