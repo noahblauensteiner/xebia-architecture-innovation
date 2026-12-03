@@ -17,6 +17,10 @@ async function codeChallenge(verifier: string): Promise<string> {
   return base64url(hash)
 }
 
+// Spotify tokens are opaque alphanumeric strings (optionally containing '-' and '_');
+// validate before persisting values obtained from a remote response to browser storage.
+const TOKEN_PATTERN = /^[A-Za-z0-9_-]+$/
+
 export async function initiateAuth(clientId: string): Promise<void> {
   const verifier = randomVerifier()
   const challenge = await codeChallenge(verifier)
@@ -55,9 +59,14 @@ export async function handleCallback(code: string): Promise<void> {
   }
 
   const data = await res.json() as { access_token: string; refresh_token?: string; expires_in: number }
+  if (!TOKEN_PATTERN.test(data.access_token)) {
+    throw new Error('Received an invalid access token from Spotify.')
+  }
   localStorage.setItem('hitster_token', data.access_token)
   localStorage.setItem('hitster_token_exp', String(Date.now() + data.expires_in * 1000))
-  if (data.refresh_token) localStorage.setItem('hitster_refresh', data.refresh_token)
+  if (data.refresh_token && TOKEN_PATTERN.test(data.refresh_token)) {
+    localStorage.setItem('hitster_refresh', data.refresh_token)
+  }
 
   window.history.replaceState({}, '', window.location.pathname)
 }
