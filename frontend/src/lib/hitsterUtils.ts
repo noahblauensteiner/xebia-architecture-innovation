@@ -29,7 +29,7 @@ export function saveResult(score: number, total: number): GameRecord[] {
 
 export function personalBest(history: GameRecord[]): GameRecord | null {
   if (!history.length) return null
-  return history.reduce((best, r) => r.score / r.total > best.score / best.total ? r : best)
+  return history.reduce((best, r) => r.score / r.total > best.score / best.total ? r : best, history[0])
 }
 
 export function shuffle<T>(arr: T[]): T[] {
